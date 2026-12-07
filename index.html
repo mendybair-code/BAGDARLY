@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAGDARLY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>BAGDARLY</h2>
+
+        <nav>
+            <a href="#basty">Басты бет</a>
+            <a href="#zhoba">Жоба туралы</a>
+            <a href="#mamandyq">Мамандықтар</a>
+        </nav>
+    </header>
+
+    <main id="basty">
+        <h1>Болашақ мамандығыңды тәжірибе арқылы таны!</h1>
+
+        <p>
+            Қызықты тапсырмаларды орындап, өз қабілетің мен кәсіби бағытыңды анықта.
+        </p>
+
+        <button id="startButton">Бастау</button>
+    </main>
+
+    <section id="zhoba">
+        <h2>Жоба туралы</h2>
+
+        <p>
+            BAGDARLY — мектеп оқушыларына түрлі мамандықтарды
+            практикалық тапсырмалар арқылы танып көруге көмектесетін
+            цифрлық платформа.
+        </p>
+    </section>
+
+    <section id="mamandyq">
+        <h2>Мамандықтар</h2>
+
+        <div class="card">
+            <h3>Frontend әзірлеуші</h3>
+            <p>Веб-сайттың пайдаланушы көретін бөлігін жасайтын маман.</p>
+            <button><a href="#tapsyrma" class="start-link">Тапсырманы бастау</a></button>
+        </div>
+    </section>
+
+    <foo<section id="errorTask" class="error-section">
+    <h2>2-тапсырма: Интерфейстегі қатені анықта</h2>
+
+    <p class="task-info">
+        Төмендегі нұсқалардың ішінен сайтты пайдалануға кедергі келтіретін
+        5 қатені таңдаңыз.
+    </p>
+
+    <div class="error-options">
+        <label>
+            <input type="checkbox" value="correct">
+            Мәтін мен фонның түстері бірдей
+        </label>
+
+        <label>
+            <input type="checkbox" value="correct">
+            «Жазылу» батырмасы тым кішкентай
+        </label>
+
+        <label>
+            <input type="checkbox" value="wrong">
+            Сайтта мектептің атауы көрсетілген
+        </label>
+
+        <label>
+            <input type="checkbox" value="correct">
+            Негізгі сурет экранның көп бөлігін алып тұр
+        </label>
+
+        <label>
+            <input type="checkbox" value="correct">
+            Мәзір бөлімдері ретсіз орналасқан
+        </label>
+
+        <label>
+            <input type="checkbox" value="wrong">
+            Сайтта байланыс ақпараты бар
+        </label>
+
+        <label>
+            <input type="checkbox" value="correct">
+            Сайт телефон экранына бейімделмеген
+        </label>
+    </div>
+
+    <button id="checkErrors">Жауапты тексеру</button>
+    <button id="resetErrors">Қайта бастау</button>
+
+    <p id="errorResult"></p>
+</section>ter>
+        <p>© 2026 BAGDARLY. Барлық құқықтар қорғалған.</p>
+    </<section id="tapsyrma" class="task-section">
+    <h2>1-тапсырма: Сайт құрылымын жина</h2>
+
+    <p class="task-info">
+        Сайт бөлімдерін дұрыс ретпен орналастырыңыз.
+    </p>
+
+    <div id="taskItems">
+        <button class="task-item" data-order="3">Негізгі сурет пен таныстыру мәтіні</button>
+        <button class="task-item" data-order="1">Сайттың атауы</button>
+        <button class="task-item" data-order="5">Үйірмеге жазылу батырмасы</button>
+        <button class="task-item" data-order="2">Басты мәзір</button>
+        <button class="task-item" data-order="6">Байланыс деректері</button>
+        <button class="task-item" data-order="4">Үйірмелер тізімі</button>
+    </div>
+
+    <div id="selectedItems">
+        <p>Таңдалған рет:</p>
+        <ol id="answerList"></ol>
+    </div>
+
+    <button id="checkAnswer">Жауапты тексеру</button>
+    <button id="resetTask">Қайта бастау</button>
+
+    <p id="taskResult"></p>
+</section>>
+
+    <section id="createTask" class="create-section">
+    <h2>3-тапсырма: Өз веб-бетіңді жаса</h2>
+
+    <p class="task-info">
+        Үйірмені таңдап, қажетті ақпаратты толтырыңыз.
+    </p>
+
+    <div class="page-builder">
+        <div class="builder-form">
+            <label for="clubName">Үйірмені таңдаңыз:</label>
+            <select id="clubName">
+                <option value="">Таңдаңыз</option>
+                <option value="Робототехника">Робототехника</option>
+                <option value="Шахмат">Шахмат</option>
+                <option value="Би">Би</option>
+                <option value="Сурет салу">Сурет салу</option>
+                <option value="Футбол">Футбол</option>
+                <option value="Дебат">Дебат</option>
+            </select>
+
+            <label for="clubDescription">Қысқаша сипаттамасы:</label>
+            <textarea
+                id="clubDescription"
+                placeholder="Үйірме туралы қысқаша жазыңыз"
+            ></textarea>
+
+            <label for="clubSchedule">Сабақ кестесі:</label>
+            <input
+                type="text"
+                id="clubSchedule"
+                placeholder="Мысалы: дүйсенбі, сәрсенбі — 15:00"
+            >
+
+            <label for="clubTeacher">Үйірме жетекшісі:</label>
+            <input
+                type="text"
+                id="clubTeacher"
+                placeholder="Жетекшінің аты-жөні"
+            >
+
+            <button id="createPage">Веб-бетті жасау</button>
+            <button id="resetPage">Қайта бастау</button>
+
+            <p id="createResult"></p>
+        </div>
+
+        <div id="pagePreview" class="page-preview">
+            <p>Дайын веб-бет осы жерде көрсетіледі.</p>
+        </div>
+    </div>
+</section><section id="finalResult" class="result-section">
+    <h2>Қорытынды нәтиже</h2>
+
+    <p>
+        Үш тапсырманы орындап болғаннан кейін нәтижені шығарыңыз.
+    </p>
+
+    <button id="showResult">Нәтижені көрсету</button>
+
+    <div id="resultCard" class="result-card">
+        <h3>Сіздің нәтижеңіз</h3>
+
+        <div class="score-circle">
+            <span id="totalScore">0</span>
+            <small>/ 100</small>
+        </div>
+
+        <h3 id="resultTitle">Нәтиже дайын емес</h3>
+        <p id="resultText">
+            Алдымен үш тапсырманы толық орындаңыз.
+        </p>
+
+        <h4>Қабілет картасы</h4>
+
+        <div class="ability">
+            <span>Логикалық ойлау</span>
+            <div class="progress">
+                <div id="logicBar"></div>
+            </div>
+        </div>
+
+        <div class="ability">
+            <span>Қателерді анықтау</span>
+            <div class="progress">
+                <div id="errorBar"></div>
+            </div>
+        </div>
+
+        <div class="ability">
+            <span>Шығармашылық</span>
+            <div class="progress">
+                <div id="creativeBar"></div>
+            </div>
+        </div>
+    </div>
+</section><script src="script.js"></script>
+</body>
+</html>
