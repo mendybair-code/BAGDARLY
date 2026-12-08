@@ -523,4 +523,268 @@ footer {
 #teacherPlanBar,
 #teacherFeedbackBar {
     background: linear-gradient(90deg, #d97706, #f5b942);
+}.marketing-section {
+    background-color: #eefbf3;
+    text-align: center;
+}
+
+.marketing-section h3 {
+    margin-bottom: 15px;
+    color: #16844a;
+}
+
+.marketing-options {
+    max-width: 850px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+.marketing-options label {
+    display: block;
+    margin-bottom: 12px;
+    padding: 16px;
+    border: 2px solid #9edbb8;
+    border-radius: 12px;
+    background-color: white;
+    cursor: pointer;
+}
+
+.marketing-options label:hover {
+    border-color: #16844a;
+    background-color: #e0f7e9;
+}
+
+.marketing-options input {
+    margin-right: 12px;
+    transform: scale(1.3);
+}
+
+#checkProductAnswer,
+#resetProductTask {
+    margin: 10px 5px;
+}
+
+#checkProductAnswer {
+    background-color: #16844a;
+}
+
+#resetProductTask {
+    background-color: #64748b;
+}
+
+#productTaskResult {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}.marketing-builder-section {
+    background-color: #eefbf3;
+    text-align: center;
+}
+
+.marketing-builder-section h3 {
+    margin-bottom: 15px;
+    color: #16844a;
+}
+
+.marketing-builder {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 1050px;
+    margin: 30px auto;
+}
+
+.marketing-form,
+.product-card-preview {
+    padding: 25px;
+    border-radius: 18px;
+    background-color: white;
+    box-shadow: 0 8px 25px rgba(22, 132, 74, 0.15);
+}
+
+.marketing-form {
+    text-align: left;
+}
+
+.marketing-form label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+.marketing-form input,
+.marketing-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #9edbb8;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.marketing-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+#createProductCard,
+#resetProductCard {
+    margin: 20px 5px 0 0;
+}
+
+#createProductCard {
+    background-color: #16844a;
+}
+
+#resetProductCard {
+    background-color: #64748b;
+}
+
+.product-card-preview {
+    min-height: 380px;
+    text-align: left;
+}
+
+.product-card-preview h3 {
+    margin-bottom: 20px;
+    text-align: center;
+    color: #16844a;
+}
+
+.product-card-preview p {
+    margin: 15px 0;
+}
+
+.product-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background-color: #dff7e8;
+    color: #16844a;
+    font-weight: bold;
+}
+
+#productCardResult {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+@media (max-width: 800px) {
+    .marketing-builder {
+        grid-template-columns: 1fr;
+    }
+}.marketing-calc-section {
+    background-color: #eefbf3;
+    text-align: center;
+}
+
+.marketing-calc-section h3 {
+    margin-bottom: 15px;
+    color: #16844a;
+}
+
+.profit-calculator {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 30px;
+    text-align: left;
+    border-radius: 18px;
+    background-color: white;
+    box-shadow: 0 8px 25px rgba(22, 132, 74, 0.15);
+}
+
+.profit-calculator label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+.profit-calculator input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #9edbb8;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+#calculateProfit,
+#resetProfit {
+    margin: 20px 5px 0 0;
+}
+
+#calculateProfit {
+    background-color: #16844a;
+}
+
+#resetProfit {
+    background-color: #64748b;
+}
+
+.profit-result {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    background-color: #e0f7e9;
+    color: #145c35;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+#profitScore {
+    margin-top: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}.marketing-result-section {
+    background: linear-gradient(135deg, #126b3b, #35b66f);
+    color: white;
+    text-align: center;
+}
+
+.marketing-result-section h2 {
+    color: white;
+}
+
+.marketing-result-card {
+    display: none;
+    max-width: 650px;
+    margin: 30px auto 0;
+    padding: 30px;
+    border-radius: 20px;
+    background-color: white;
+    color: #173d28;
+}
+
+.marketing-score-circle {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    width: 150px;
+    height: 150px;
+    margin: 25px auto;
+    padding-top: 48px;
+    border: 10px solid #35b66f;
+    border-radius: 50%;
+}
+
+#marketingTotalScore {
+    font-size: 48px;
+    font-weight: bold;
+    color: #16844a;
+}
+
+.marketing-score-circle small {
+    font-size: 18px;
+}
+
+.marketing-result-card h4 {
+    margin: 30px 0 20px;
+    font-size: 22px;
+}
+
+#marketAnalysisBar,
+#productPresentationBar,
+#financeBar {
+    background: linear-gradient(90deg, #16844a, #58cc88);
 }

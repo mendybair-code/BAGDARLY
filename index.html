@@ -71,6 +71,18 @@
     <a href="#teacherTask1" class="start-link">
         Тапсырманы бастау
     </a>
+</div> <div class="card">
+    <h3>Маркетолог</h3>
+
+    <p>
+        Нарықты, тұтынушы сұранысын және жарнаманы
+        зерттейтін маман. Тапсырмалар электрондық сауда
+        мысалында орындалады.
+    </p>
+
+    <a href="#marketingTask1" class="start-link">
+        Тапсырманы бастау
+    </a>
 </div>
     </section>
 
@@ -585,6 +597,204 @@
             <span>Қолдаушы кері байланыс</span>
             <div class="progress">
                 <div id="teacherFeedbackBar"></div>
+            </div>
+        </div>
+    </div>
+</section><section id="marketingTask1" class="marketing-section">
+    <h2>Маркетолог: 1-тапсырма</h2>
+    <h3>«Сұранысқа ие тауарды таңда»</h3>
+
+    <p class="task-info">
+        Төмендегі мәліметтер оқу мақсатында берілген.
+        Сұранысы жоғары, бәсекесі орташа және пайдасы қолайлы тауарды таңдаңыз.
+    </p>
+
+    <div class="marketing-options">
+        <label>
+            <input type="radio" name="productAnswer" value="wrong">
+            Телефон қабы — сұранысы жоғары, бәсекесі өте жоғары,
+            бір тауардан түсетін пайда 300 теңге.
+        </label>
+
+        <label>
+            <input type="radio" name="productAnswer" value="correct">
+            Оқу үстеліне арналған органайзер — сұранысы жоғары,
+            бәсекесі орташа, бір тауардан түсетін пайда 1 500 теңге.
+        </label>
+
+        <label>
+            <input type="radio" name="productAnswer" value="wrong">
+            Сирек қолданылатын сәндік бұйым — сұранысы төмен,
+            бәсекесі төмен, бір тауардан түсетін пайда 2 000 теңге.
+        </label>
+
+        <label>
+            <input type="radio" name="productAnswer" value="wrong">
+            Маусымдық жаңа жылдық тауар — қазір сұранысы жоқ,
+            бәсекесі жоғары, бір тауардан түсетін пайда 800 теңге.
+        </label>
+    </div>
+
+    <button id="checkProductAnswer">
+        Жауапты тексеру
+    </button>
+
+    <button id="resetProductTask">
+        Қайта бастау
+    </button>
+
+    <p id="productTaskResult"></p>
+</section><section id="marketingTask2" class="marketing-builder-section">
+    <h2>Маркетолог: 2-тапсырма</h2>
+    <h3>«Тауарды таныстыр»</h3>
+
+    <p class="task-info">
+        Оқу үстеліне арналған органайзердің жарнамалық карточкасын жасаңыз.
+    </p>
+
+    <div class="marketing-builder">
+        <div class="marketing-form">
+            <label for="productTitle">Тауар атауы:</label>
+            <input
+                type="text"
+                id="productTitle"
+                placeholder="Қысқа әрі түсінікті атау"
+            >
+
+            <label for="targetAudience">Мақсатты аудитория:</label>
+            <input
+                type="text"
+                id="targetAudience"
+                placeholder="Бұл тауар кімге арналған?"
+            >
+
+            <label for="productBenefit">Негізгі артықшылығы:</label>
+            <textarea
+                id="productBenefit"
+                placeholder="Тауар қандай мәселені шешеді?"
+            ></textarea>
+
+            <label for="productDescription">Қысқаша сипаттамасы:</label>
+            <textarea
+                id="productDescription"
+                placeholder="Тауарды 2–3 сөйлеммен таныстырыңыз"
+            ></textarea>
+
+            <button id="createProductCard">
+                Карточканы жасау
+            </button>
+
+            <button id="resetProductCard">
+                Қайта бастау
+            </button>
+
+            <p id="productCardResult"></p>
+        </div>
+
+        <div id="productCardPreview" class="product-card-preview">
+            <p>Дайын тауар карточкасы осы жерде көрсетіледі.</p>
+        </div>
+    </div>
+</section><section id="marketingTask3" class="marketing-calc-section">
+    <h2>Маркетолог: 3-тапсырма</h2>
+    <h3>«Таза пайданы есепте»</h3>
+
+    <p class="task-info">
+        Бір тауардан түсетін таза пайданы есептеу үшін мәліметтерді енгізіңіз.
+    </p>
+
+    <div class="profit-calculator">
+        <label for="purchasePrice">Сатып алу бағасы:</label>
+        <input
+            type="number"
+            id="purchasePrice"
+            min="0"
+            placeholder="Мысалы: 2000"
+        >
+
+        <label for="salePrice">Сату бағасы:</label>
+        <input
+            type="number"
+            id="salePrice"
+            min="0"
+            placeholder="Мысалы: 5000"
+        >
+
+        <label for="commissionCost">Маркетплейс комиссиясы:</label>
+        <input
+            type="number"
+            id="commissionCost"
+            min="0"
+            placeholder="Мысалы: 700"
+        >
+
+        <label for="logisticsCost">Логистика шығыны:</label>
+        <input
+            type="number"
+            id="logisticsCost"
+            min="0"
+            placeholder="Мысалы: 800"
+        >
+
+        <button id="calculateProfit">
+            Пайданы есептеу
+        </button>
+
+        <button id="resetProfit">
+            Қайта бастау
+        </button>
+
+        <div id="profitResult" class="profit-result">
+            Нәтиже осы жерде көрсетіледі.
+        </div>
+
+        <p id="profitScore"></p>
+    </div>
+</section><section id="marketingFinalResult" class="marketing-result-section">
+    <h2>Маркетолог: қорытынды нәтиже</h2>
+
+    <p>
+        Үш тапсырманы аяқтағаннан кейін нәтижеңізді көріңіз.
+    </p>
+
+    <button id="showMarketingResult">
+        Нәтижені көрсету
+    </button>
+
+    <div id="marketingResultCard" class="marketing-result-card">
+        <h3>Сіздің нәтижеңіз</h3>
+
+        <div class="marketing-score-circle">
+            <span id="marketingTotalScore">0</span>
+            <small>/ 100</small>
+        </div>
+
+        <h3 id="marketingResultTitle">Нәтиже дайын емес</h3>
+
+        <p id="marketingResultText">
+            Алдымен үш тапсырманы толық орындаңыз.
+        </p>
+
+        <h4>Қабілет картасы</h4>
+
+        <div class="ability">
+            <span>Нарықты талдау</span>
+            <div class="progress">
+                <div id="marketAnalysisBar"></div>
+            </div>
+        </div>
+
+        <div class="ability">
+            <span>Тауарды таныстыру</span>
+            <div class="progress">
+                <div id="productPresentationBar"></div>
+            </div>
+        </div>
+
+        <div class="ability">
+            <span>Қаржылық есеп</span>
+            <div class="progress">
+                <div id="financeBar"></div>
             </div>
         </div>
     </div>

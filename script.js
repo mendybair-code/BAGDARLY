@@ -755,4 +755,313 @@ showTeacherResult.addEventListener("click", function () {
 
     document.getElementById("teacherFeedbackBar").style.width =
         teacherThirdScore === 40 ? "100%" : "20%";
+});const checkProductAnswer =
+    document.getElementById("checkProductAnswer");
+
+const resetProductTask =
+    document.getElementById("resetProductTask");
+
+const productTaskResult =
+    document.getElementById("productTaskResult");
+
+const productAnswers = document.querySelectorAll(
+    "input[name='productAnswer']"
+);
+
+checkProductAnswer.addEventListener("click", function () {
+    const selectedProduct = document.querySelector(
+        "input[name='productAnswer']:checked"
+    );
+
+    if (!selectedProduct) {
+        productTaskResult.textContent =
+            "Алдымен бір тауарды таңдаңыз.";
+        productTaskResult.style.color = "#d97706";
+        return;
+    }
+
+    if (selectedProduct.value === "correct") {
+        productTaskResult.textContent =
+            "Дұрыс! Сіз 30 ұпай жинадыңыз.";
+        productTaskResult.style.color = "green";
+    } else {
+        productTaskResult.textContent =
+            "Бұл тауардың сұранысы, бәсекесі немесе пайдасы қолайсыз. Қайта таңдаңыз.";
+        productTaskResult.style.color = "red";
+    }
+});
+
+resetProductTask.addEventListener("click", function () {
+    productAnswers.forEach(function (answer) {
+        answer.checked = false;
+    });
+
+    productTaskResult.textContent = "";
+});const productTitle =
+    document.getElementById("productTitle");
+
+const targetAudience =
+    document.getElementById("targetAudience");
+
+const productBenefit =
+    document.getElementById("productBenefit");
+
+const productDescription =
+    document.getElementById("productDescription");
+
+const createProductCard =
+    document.getElementById("createProductCard");
+
+const resetProductCard =
+    document.getElementById("resetProductCard");
+
+const productCardPreview =
+    document.getElementById("productCardPreview");
+
+const productCardResult =
+    document.getElementById("productCardResult");
+
+createProductCard.addEventListener("click", function () {
+    if (
+        productTitle.value.trim() === "" ||
+        targetAudience.value.trim() === "" ||
+        productBenefit.value.trim() === "" ||
+        productDescription.value.trim() === ""
+    ) {
+        productCardResult.textContent =
+            "Барлық жолды толтырыңыз.";
+        productCardResult.style.color = "#d97706";
+        return;
+    }
+
+    productCardPreview.innerHTML = `
+        <span class="product-badge">
+            Оқу мен жұмысқа арналған
+        </span>
+
+        <h3>${productTitle.value}</h3>
+
+        <p>
+            <strong>Кімге арналған:</strong><br>
+            ${targetAudience.value}
+        </p>
+
+        <p>
+            <strong>Негізгі артықшылығы:</strong><br>
+            ${productBenefit.value}
+        </p>
+
+        <p>
+            <strong>Сипаттамасы:</strong><br>
+            ${productDescription.value}
+        </p>
+    `;
+
+    productCardResult.textContent =
+        "Тауар карточкасы дайын! Сіз 35 ұпай жинадыңыз.";
+    productCardResult.style.color = "green";
+});
+
+resetProductCard.addEventListener("click", function () {
+    productTitle.value = "";
+    targetAudience.value = "";
+    productBenefit.value = "";
+    productDescription.value = "";
+
+    productCardPreview.innerHTML =
+        "<p>Дайын тауар карточкасы осы жерде көрсетіледі.</p>";
+
+    productCardResult.textContent = "";
+});const purchasePrice =
+    document.getElementById("purchasePrice");
+
+const salePrice =
+    document.getElementById("salePrice");
+
+const commissionCost =
+    document.getElementById("commissionCost");
+
+const logisticsCost =
+    document.getElementById("logisticsCost");
+
+const calculateProfit =
+    document.getElementById("calculateProfit");
+
+const resetProfit =
+    document.getElementById("resetProfit");
+
+const profitResult =
+    document.getElementById("profitResult");
+
+const profitScore =
+    document.getElementById("profitScore");
+
+calculateProfit.addEventListener("click", function () {
+    if (
+        purchasePrice.value === "" ||
+        salePrice.value === "" ||
+        commissionCost.value === "" ||
+        logisticsCost.value === ""
+    ) {
+        profitScore.textContent =
+            "Барлық жолды толтырыңыз.";
+        profitScore.style.color = "#d97706";
+        return;
+    }
+
+    const purchase = Number(purchasePrice.value);
+    const sale = Number(salePrice.value);
+    const commission = Number(commissionCost.value);
+    const logistics = Number(logisticsCost.value);
+
+    const profit =
+        sale - purchase - commission - logistics;
+
+    if (profit > 0) {
+        profitResult.textContent =
+            `Бір тауардан түсетін таза пайда: ${profit} теңге`;
+
+        profitScore.textContent =
+            "Есептеу орындалды! Сіз 35 ұпай жинадыңыз.";
+        profitScore.style.color = "green";
+    } else if (profit === 0) {
+        profitResult.textContent =
+            "Пайда жоқ: кіріс пен шығын тең.";
+
+        profitScore.textContent =
+            "Бағаны немесе шығындарды қайта қарастырыңыз.";
+        profitScore.style.color = "#d97706";
+    } else {
+        profitResult.textContent =
+            `Залал мөлшері: ${Math.abs(profit)} теңге`;
+
+        profitScore.textContent =
+            "Бұл жағдайда сатылым тиімсіз.";
+        profitScore.style.color = "red";
+    }
+});
+
+resetProfit.addEventListener("click", function () {
+    purchasePrice.value = "";
+    salePrice.value = "";
+    commissionCost.value = "";
+    logisticsCost.value = "";
+
+    profitResult.textContent =
+        "Нәтиже осы жерде көрсетіледі.";
+
+    profitScore.textContent = "";
+});let marketingFirstScore = 0;
+let marketingSecondScore = 0;
+let marketingThirdScore = 0;
+
+checkProductAnswer.addEventListener("click", function () {
+    const selected = document.querySelector(
+        "input[name='productAnswer']:checked"
+    );
+
+    marketingFirstScore =
+        selected && selected.value === "correct" ? 30 : 0;
+});
+
+resetProductTask.addEventListener("click", function () {
+    marketingFirstScore = 0;
+});
+
+createProductCard.addEventListener("click", function () {
+    const completed =
+        productTitle.value.trim() !== "" &&
+        targetAudience.value.trim() !== "" &&
+        productBenefit.value.trim() !== "" &&
+        productDescription.value.trim() !== "";
+
+    marketingSecondScore = completed ? 35 : 0;
+});
+
+resetProductCard.addEventListener("click", function () {
+    marketingSecondScore = 0;
+});
+
+calculateProfit.addEventListener("click", function () {
+    if (
+        purchasePrice.value === "" ||
+        salePrice.value === "" ||
+        commissionCost.value === "" ||
+        logisticsCost.value === ""
+    ) {
+        marketingThirdScore = 0;
+        return;
+    }
+
+    const profit =
+        Number(salePrice.value) -
+        Number(purchasePrice.value) -
+        Number(commissionCost.value) -
+        Number(logisticsCost.value);
+
+    marketingThirdScore = profit > 0 ? 35 : 0;
+});
+
+resetProfit.addEventListener("click", function () {
+    marketingThirdScore = 0;
+});
+
+const showMarketingResult =
+    document.getElementById("showMarketingResult");
+
+const marketingResultCard =
+    document.getElementById("marketingResultCard");
+
+const marketingTotalScore =
+    document.getElementById("marketingTotalScore");
+
+const marketingResultTitle =
+    document.getElementById("marketingResultTitle");
+
+const marketingResultText =
+    document.getElementById("marketingResultText");
+
+showMarketingResult.addEventListener("click", function () {
+    const total =
+        marketingFirstScore +
+        marketingSecondScore +
+        marketingThirdScore;
+
+    marketingResultCard.style.display = "block";
+    marketingTotalScore.textContent = total;
+
+    if (total === 100) {
+        marketingResultTitle.textContent =
+            "Өте жақсы нәтиже!";
+
+        marketingResultText.textContent =
+            "Сізде нарықты талдау, тауарды таныстыру және қаржылық есеп жүргізу қабілеттері байқалды.";
+    } else if (total >= 60) {
+        marketingResultTitle.textContent =
+            "Жақсы нәтиже!";
+
+        marketingResultText.textContent =
+            "Сізде маркетинг бағытына қажетті кейбір қабілеттер байқалды.";
+    } else if (total > 0) {
+        marketingResultTitle.textContent =
+            "Жақсы бастама!";
+
+        marketingResultText.textContent =
+            "Қалған тапсырмаларды орындап, нәтижеңізді жақсартыңыз.";
+    } else {
+        marketingResultTitle.textContent =
+            "Тапсырмалар аяқталмаған";
+
+        marketingResultText.textContent =
+            "Алдымен үш тапсырманы орындаңыз.";
+    }
+
+    document.getElementById("marketAnalysisBar").style.width =
+        marketingFirstScore === 30 ? "100%" : "20%";
+
+    document.getElementById("productPresentationBar").style.width =
+        marketingSecondScore === 35 ? "100%" : "20%";
+
+    document.getElementById("financeBar").style.width =
+        marketingThirdScore === 35 ? "100%" : "20%";
 });
