@@ -49,7 +49,33 @@
         </div>
     </section>
 
-    <foo<section id="errorTask" class="error-section">
+    <section id="tapsyrma" class="task-section">
+    <h2>1-тапсырма: Сайт құрылымын жина</h2>
+
+    <p class="task-info">
+        Сайт бөлімдерін дұрыс ретпен орналастырыңыз.
+    </p>
+
+    <div id="taskItems">
+        <button class="task-item" data-order="3">Негізгі сурет пен таныстыру мәтіні</button>
+        <button class="task-item" data-order="1">Сайттың атауы</button>
+        <button class="task-item" data-order="5">Үйірмеге жазылу батырмасы</button>
+        <button class="task-item" data-order="2">Басты мәзір</button>
+        <button class="task-item" data-order="6">Байланыс деректері</button>
+        <button class="task-item" data-order="4">Үйірмелер тізімі</button>
+    </div>
+
+    <div id="selectedItems">
+        <p>Таңдалған рет:</p>
+        <ol id="answerList"></ol>
+    </div>
+
+    <button id="checkAnswer">Жауапты тексеру</button>
+    <button id="resetTask">Қайта бастау</button>
+
+    <p id="taskResult"></p>
+</section>>
+<section id="errorTask" class="error-section">
     <h2>2-тапсырма: Интерфейстегі қатені анықта</h2>
 
     <p class="task-info">
@@ -100,32 +126,7 @@
     <p id="errorResult"></p>
 </section>ter>
         <p>© 2026 BAGDARLY. Барлық құқықтар қорғалған.</p>
-    </<section id="tapsyrma" class="task-section">
-    <h2>1-тапсырма: Сайт құрылымын жина</h2>
-
-    <p class="task-info">
-        Сайт бөлімдерін дұрыс ретпен орналастырыңыз.
-    </p>
-
-    <div id="taskItems">
-        <button class="task-item" data-order="3">Негізгі сурет пен таныстыру мәтіні</button>
-        <button class="task-item" data-order="1">Сайттың атауы</button>
-        <button class="task-item" data-order="5">Үйірмеге жазылу батырмасы</button>
-        <button class="task-item" data-order="2">Басты мәзір</button>
-        <button class="task-item" data-order="6">Байланыс деректері</button>
-        <button class="task-item" data-order="4">Үйірмелер тізімі</button>
-    </div>
-
-    <div id="selectedItems">
-        <p>Таңдалған рет:</p>
-        <ol id="answerList"></ol>
-    </div>
-
-    <button id="checkAnswer">Жауапты тексеру</button>
-    <button id="resetTask">Қайта бастау</button>
-
-    <p id="taskResult"></p>
-</section>>
+    </
 
     <section id="createTask" class="create-section">
     <h2>3-тапсырма: Өз веб-бетіңді жаса</h2>
@@ -178,6 +179,7 @@
         </div>
     </div>
 </section><section id="finalResult" class="result-section">
+    
     <h2>Қорытынды нәтиже</h2>
 
     <p>
@@ -219,6 +221,169 @@
             <span>Шығармашылық</span>
             <div class="progress">
                 <div id="creativeBar"></div>
+            </div>
+        </div>
+    </div>
+</section><section id="uxTask1" class="task-section">
+    <h2>UX/UI дизайнер: 1-тапсырма</h2>
+    <h3>«Кіру экранын ретке келтір»</h3>
+
+    <p class="task-info">
+        Қосымшаға кіру экранының элементтерін пайдаланушыға
+        түсінікті ретпен таңдаңыз.
+    </p>
+
+    <div id="uxTaskItems">
+        <button class="ux-item" data-order="4">Құпиясөз енгізу</button>
+        <button class="ux-item" data-order="1">Логотип пен қосымша атауы</button>
+        <button class="ux-item" data-order="6">«Кіру» батырмасы</button>
+        <button class="ux-item" data-order="3">Электрондық поштаны енгізу</button>
+        <button class="ux-item" data-order="2">Қысқаша нұсқаулық</button>
+        <button class="ux-item" data-order="5">«Құпиясөзді ұмыттым» сілтемесі</button>
+    </div>
+
+    <div class="selected-box">
+        <p>Таңдалған рет:</p>
+        <ol id="uxAnswerList"></ol>
+    </div>
+
+    <button id="checkUxAnswer">Жауапты тексеру</button>
+    <button id="resetUxTask">Қайта бастау</button>
+
+    <p id="uxTaskResult"></p>
+</section><section id="uxTask2" class="error-section">
+    <h2>UX/UI дизайнер: 2-тапсырма</h2>
+    <h3>«Пайдаланушыға көмектес»</h3>
+
+    <p class="task-info">
+        Оқушы кітапхана қосымшасынан алған кітаптарын және
+        қайтару мерзімін таба алмай отыр. Екі дұрыс шешімді таңдаңыз.
+    </p>
+
+    <div class="ux-options">
+        <label>
+            <input type="checkbox" value="correct">
+            Басты бетке «Менің кітаптарым» бөлімін қосу
+        </label>
+
+        <label>
+            <input type="checkbox" value="wrong">
+            Барлық мәтінді ұсақ әріппен жазу
+        </label>
+
+        <label>
+            <input type="checkbox" value="correct">
+            Әр кітаптың жанына қайтару мерзімі мен
+            «Мерзімді ұзарту» батырмасын орналастыру
+        </label>
+
+        <label>
+            <input type="checkbox" value="wrong">
+            Негізгі мәзірді алып тастау
+        </label>
+
+        <label>
+            <input type="checkbox" value="wrong">
+            Экранға көбірек жарнама орналастыру
+        </label>
+    </div>
+
+    <button id="checkUxProblems">Жауапты тексеру</button>
+    <button id="resetUxProblems">Қайта бастау</button>
+
+    <p id="uxProblemResult"></p>
+</section><section id="uxTask3" class="ux-prototype-section">
+    <h2>UX/UI дизайнер: 3-тапсырма</h2>
+    <h3>«Үш экранды прототип жаса»</h3>
+
+    <p class="task-info">
+        Мектеп асханасынан алдын ала тапсырыс беретін
+        қосымшаның мәліметтерін толтырыңыз.
+    </p>
+
+    <div class="ux-builder">
+        <div class="ux-form">
+            <label for="mealName">Тағамды таңдаңыз:</label>
+            <select id="mealName">
+                <option value="">Таңдаңыз</option>
+                <option value="Палау">Палау</option>
+                <option value="Самса">Самса</option>
+                <option value="Пицца">Пицца</option>
+                <option value="Салат">Салат</option>
+            </select>
+
+            <label for="mealCount">Саны:</label>
+            <input
+                type="number"
+                id="mealCount"
+                min="1"
+                max="10"
+                placeholder="Мысалы: 2"
+            >
+
+            <label for="pickupTime">Алу уақыты:</label>
+            <input type="time" id="pickupTime">
+
+            <button id="createUxPrototype">
+                Прототипті жасау
+            </button>
+
+            <button id="resetUxPrototype">
+                Қайта бастау
+            </button>
+
+            <p id="uxPrototypeResult"></p>
+        </div>
+
+        <div id="uxPrototype" class="ux-prototype">
+            <p>Үш экранды прототип осы жерде көрсетіледі.</p>
+        </div>
+    </div>
+</section><section id="uxFinalResult" class="ux-result-section">
+    <h2>UX/UI дизайнер: қорытынды нәтиже</h2>
+
+    <p>
+        Үш тапсырманы аяқтағаннан кейін нәтижеңізді көріңіз.
+    </p>
+
+    <button id="showUxResult">
+        Нәтижені көрсету
+    </button>
+
+    <div id="uxResultCard" class="ux-result-card">
+        <h3>Сіздің нәтижеңіз</h3>
+
+        <div class="ux-score-circle">
+            <span id="uxTotalScore">0</span>
+            <small>/ 100</small>
+        </div>
+
+        <h3 id="uxResultTitle">Нәтиже дайын емес</h3>
+
+        <p id="uxResultText">
+            Алдымен үш тапсырманы толық орындаңыз.
+        </p>
+
+        <h4>Қабілет картасы</h4>
+
+        <div class="ability">
+            <span>Ақпаратты реттеу</span>
+            <div class="progress">
+                <div id="uxStructureBar"></div>
+            </div>
+        </div>
+
+        <div class="ability">
+            <span>Пайдаланушыны түсіну</span>
+            <div class="progress">
+                <div id="uxUserBar"></div>
+            </div>
+        </div>
+
+        <div class="ability">
+            <span>Прототип жасау</span>
+            <div class="progress">
+                <div id="uxPrototypeBar"></div>
             </div>
         </div>
     </div>

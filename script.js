@@ -225,4 +225,277 @@ showResult.addEventListener("click", function () {
 
     document.getElementById("creativeBar").style.width =
         thirdTaskScore === 65 ? "100%" : "20%";
+});const uxItems = document.querySelectorAll(".ux-item");
+const uxAnswerList = document.getElementById("uxAnswerList");
+const checkUxAnswer = document.getElementById("checkUxAnswer");
+const resetUxTask = document.getElementById("resetUxTask");
+const uxTaskResult = document.getElementById("uxTaskResult");
+
+let uxSelectedOrder = [];
+
+uxItems.forEach(function (item) {
+    item.addEventListener("click", function () {
+        uxSelectedOrder.push(Number(item.dataset.order));
+
+        const listItem = document.createElement("li");
+        listItem.textContent = item.textContent;
+        uxAnswerList.appendChild(listItem);
+
+        item.disabled = true;
+    });
+});
+
+checkUxAnswer.addEventListener("click", function () {
+    if (uxSelectedOrder.length < 6) {
+        uxTaskResult.textContent =
+            "Алдымен барлық элементті таңдаңыз.";
+        uxTaskResult.style.color = "#d97706";
+        return;
+    }
+
+    const correctUxOrder = [1, 2, 3, 4, 5, 6];
+
+    const isUxCorrect = uxSelectedOrder.every(
+        function (number, index) {
+            return number === correctUxOrder[index];
+        }
+    );
+
+    if (isUxCorrect) {
+        uxTaskResult.textContent =
+            "Дұрыс! Сіз 20 ұпай жинадыңыз.";
+        uxTaskResult.style.color = "green";
+    } else {
+        uxTaskResult.textContent =
+            "Реті дұрыс емес. Қайтадан байқап көріңіз.";
+        uxTaskResult.style.color = "red";
+    }
+});
+
+resetUxTask.addEventListener("click", function () {
+    uxSelectedOrder = [];
+    uxAnswerList.innerHTML = "";
+    uxTaskResult.textContent = "";
+
+    uxItems.forEach(function (item) {
+        item.disabled = false;
+    });
+});const checkUxProblems =
+    document.getElementById("checkUxProblems");
+
+const resetUxProblems =
+    document.getElementById("resetUxProblems");
+
+const uxProblemResult =
+    document.getElementById("uxProblemResult");
+
+const uxProblemCheckboxes = document.querySelectorAll(
+    ".ux-options input[type='checkbox']"
+);
+
+checkUxProblems.addEventListener("click", function () {
+    const selectedProblems = document.querySelectorAll(
+        ".ux-options input[type='checkbox']:checked"
+    );
+
+    if (selectedProblems.length !== 2) {
+        uxProblemResult.textContent =
+            "Дәл 2 шешімді таңдаңыз.";
+        uxProblemResult.style.color = "#d97706";
+        return;
+    }
+
+    const allUxCorrect = Array.from(selectedProblems).every(
+        function (checkbox) {
+            return checkbox.value === "correct";
+        }
+    );
+
+    if (allUxCorrect) {
+        uxProblemResult.textContent =
+            "Дұрыс! Сіз 30 ұпай жинадыңыз.";
+        uxProblemResult.style.color = "green";
+    } else {
+        uxProblemResult.textContent =
+            "Шешімдердің бірі дұрыс емес. Қайта байқап көріңіз.";
+        uxProblemResult.style.color = "red";
+    }
+});
+
+resetUxProblems.addEventListener("click", function () {
+    uxProblemCheckboxes.forEach(function (checkbox) {
+        checkbox.checked = false;
+    });
+
+    uxProblemResult.textContent = "";
+});const mealName = document.getElementById("mealName");
+const mealCount = document.getElementById("mealCount");
+const pickupTime = document.getElementById("pickupTime");
+
+const createUxPrototype =
+    document.getElementById("createUxPrototype");
+
+const resetUxPrototype =
+    document.getElementById("resetUxPrototype");
+
+const uxPrototype =
+    document.getElementById("uxPrototype");
+
+const uxPrototypeResult =
+    document.getElementById("uxPrototypeResult");
+
+createUxPrototype.addEventListener("click", function () {
+    if (
+        mealName.value === "" ||
+        mealCount.value === "" ||
+        pickupTime.value === ""
+    ) {
+        uxPrototypeResult.textContent =
+            "Барлық жолды толтырыңыз.";
+        uxPrototypeResult.style.color = "#d97706";
+        return;
+    }
+
+    uxPrototype.innerHTML = `
+        <div class="prototype-screen">
+            <h4>1-экран: Мәзір</h4>
+            <p>Бүгінгі тағамдар</p>
+            <p><strong>${mealName.value}</strong></p>
+            <div class="screen-button">Таңдау</div>
+        </div>
+
+        <div class="prototype-screen">
+            <h4>2-экран: Тапсырыс</h4>
+            <p><strong>Тағам:</strong> ${mealName.value}</p>
+            <p><strong>Саны:</strong> ${mealCount.value}</p>
+            <p><strong>Алу уақыты:</strong> ${pickupTime.value}</p>
+            <div class="screen-button">Растау</div>
+        </div>
+
+        <div class="prototype-screen">
+            <h4>3-экран: Дайын</h4>
+            <p>Тапсырысыңыз қабылданды!</p>
+            <p>${pickupTime.value}-де алып кетіңіз.</p>
+            <div class="screen-button">Басты бетке өту</div>
+        </div>
+    `;
+
+    uxPrototypeResult.textContent =
+        "Прототип дайын! Сіз 50 ұпай жинадыңыз.";
+    uxPrototypeResult.style.color = "green";
+});
+
+resetUxPrototype.addEventListener("click", function () {
+    mealName.value = "";
+    mealCount.value = "";
+    pickupTime.value = "";
+
+    uxPrototype.innerHTML =
+        "<p>Үш экранды прототип осы жерде көрсетіледі.</p>";
+
+    uxPrototypeResult.textContent = "";
+});let uxFirstScore = 0;
+let uxSecondScore = 0;
+let uxThirdScore = 0;
+
+checkUxAnswer.addEventListener("click", function () {
+    const correctUxOrder = [1, 2, 3, 4, 5, 6];
+
+    const isCorrect =
+        uxSelectedOrder.length === 6 &&
+        uxSelectedOrder.every(function (number, index) {
+            return number === correctUxOrder[index];
+        });
+
+    uxFirstScore = isCorrect ? 20 : 0;
+});
+
+resetUxTask.addEventListener("click", function () {
+    uxFirstScore = 0;
+});
+
+checkUxProblems.addEventListener("click", function () {
+    const selected = document.querySelectorAll(
+        ".ux-options input[type='checkbox']:checked"
+    );
+
+    const isCorrect =
+        selected.length === 2 &&
+        Array.from(selected).every(function (checkbox) {
+            return checkbox.value === "correct";
+        });
+
+    uxSecondScore = isCorrect ? 30 : 0;
+});
+
+resetUxProblems.addEventListener("click", function () {
+    uxSecondScore = 0;
+});
+
+createUxPrototype.addEventListener("click", function () {
+    const completed =
+        mealName.value !== "" &&
+        mealCount.value !== "" &&
+        pickupTime.value !== "";
+
+    uxThirdScore = completed ? 50 : 0;
+});
+
+resetUxPrototype.addEventListener("click", function () {
+    uxThirdScore = 0;
+});
+
+const showUxResult =
+    document.getElementById("showUxResult");
+
+const uxResultCard =
+    document.getElementById("uxResultCard");
+
+const uxTotalScore =
+    document.getElementById("uxTotalScore");
+
+const uxResultTitle =
+    document.getElementById("uxResultTitle");
+
+const uxResultText =
+    document.getElementById("uxResultText");
+
+showUxResult.addEventListener("click", function () {
+    const total =
+        uxFirstScore + uxSecondScore + uxThirdScore;
+
+    uxResultCard.style.display = "block";
+    uxTotalScore.textContent = total;
+
+    if (total === 100) {
+        uxResultTitle.textContent = "Өте жақсы нәтиже!";
+
+        uxResultText.textContent =
+            "Сізде ақпаратты реттеу, пайдаланушыны түсіну және интерфейс прототипін жасау қабілеттері байқалды.";
+    } else if (total >= 50) {
+        uxResultTitle.textContent = "Жақсы нәтиже!";
+
+        uxResultText.textContent =
+            "Сізде UX/UI дизайнына қажетті кейбір қабілеттер байқалды. Қалған тапсырмаларды да орындап көріңіз.";
+    } else if (total > 0) {
+        uxResultTitle.textContent = "Жақсы бастама!";
+
+        uxResultText.textContent =
+            "Тәжірибені жалғастырып, нәтижеңізді жақсарта аласыз.";
+    } else {
+        uxResultTitle.textContent =
+            "Тапсырмалар аяқталмаған";
+
+        uxResultText.textContent =
+            "Алдымен үш тапсырманы орындаңыз.";
+    }
+
+    document.getElementById("uxStructureBar").style.width =
+        uxFirstScore === 20 ? "100%" : "20%";
+
+    document.getElementById("uxUserBar").style.width =
+        uxSecondScore === 30 ? "100%" : "20%";
+
+    document.getElementById("uxPrototypeBar").style.width =
+        uxThirdScore === 50 ? "100%" : "20%";
 });

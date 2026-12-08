@@ -331,4 +331,259 @@
     border-radius: 10px;
     background: linear-gradient(90deg, #0878d1, #20c4e8);
     transition: width 1s;
+}#uxTask1 {
+    background-color: #f3eefe;
+    text-align: center;
+}
+
+#uxTask1 h3 {
+    margin-bottom: 15px;
+    color: #7047b8;
+}
+
+#uxTaskItems {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.ux-item {
+    background-color: white;
+    color: #7047b8;
+    border: 2px solid #cbb7ef;
+}
+
+.ux-item:hover {
+    background-color: #e8dcfa;
+}
+
+.ux-item:disabled {
+    background-color: #bfa8e5;
+    color: white;
+}
+
+.selected-box {
+    max-width: 550px;
+    min-height: 150px;
+    margin: 20px auto;
+    padding: 20px 40px;
+    text-align: left;
+    background-color: white;
+    border-radius: 15px;
+}
+
+.selected-box li {
+    margin: 10px 0;
+}
+
+#checkUxAnswer,
+#resetUxTask {
+    margin: 10px 5px;
+}
+
+#resetUxTask {
+    background-color: #64748b;
+}
+
+#uxTaskResult {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}#uxTask2 {
+    background-color: #ffffff;
+    text-align: center;
+}
+
+#uxTask2 h3 {
+    margin-bottom: 15px;
+    color: #7047b8;
+}
+
+.ux-options {
+    max-width: 700px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+.ux-options label {
+    display: block;
+    margin-bottom: 12px;
+    padding: 16px;
+    border: 2px solid #d8c8f2;
+    border-radius: 12px;
+    background-color: #faf8ff;
+    cursor: pointer;
+}
+
+.ux-options label:hover {
+    border-color: #7047b8;
+    background-color: #f0e8fc;
+}
+
+.ux-options input {
+    margin-right: 12px;
+    transform: scale(1.3);
+}
+
+#checkUxProblems,
+#resetUxProblems {
+    margin: 10px 5px;
+}
+
+#resetUxProblems {
+    background-color: #64748b;
+}
+
+#uxProblemResult {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}.ux-prototype-section {
+    background-color: #f3eefe;
+    text-align: center;
+}
+
+.ux-prototype-section h3 {
+    margin-bottom: 15px;
+    color: #7047b8;
+}
+
+.ux-builder {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 25px;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.ux-form {
+    padding: 25px;
+    text-align: left;
+    border-radius: 18px;
+    background-color: white;
+}
+
+.ux-form label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+.ux-form select,
+.ux-form input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #d8c8f2;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+#createUxPrototype,
+#resetUxPrototype {
+    margin: 20px 5px 0 0;
+}
+
+#resetUxPrototype {
+    background-color: #64748b;
+}
+
+.ux-prototype {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    min-height: 350px;
+}
+
+.prototype-screen {
+    padding: 20px 12px;
+    border: 7px solid #312e46;
+    border-radius: 25px;
+    background-color: white;
+    box-shadow: 0 8px 20px rgba(70, 45, 120, 0.15);
+}
+
+.prototype-screen h4 {
+    margin-bottom: 20px;
+    color: #7047b8;
+}
+
+.prototype-screen p {
+    margin: 12px 0;
+}
+
+.prototype-screen .screen-button {
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #7047b8;
+    color: white;
+}
+
+#uxPrototypeResult {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+@media (max-width: 800px) {
+    .ux-builder {
+        grid-template-columns: 1fr;
+    }
+
+    .ux-prototype {
+        grid-template-columns: 1fr;
+    }
+}.ux-result-section {
+    background: linear-gradient(135deg, #5b35a5, #9a6de0);
+    color: white;
+    text-align: center;
+}
+
+.ux-result-section h2 {
+    color: white;
+}
+
+.ux-result-card {
+    display: none;
+    max-width: 650px;
+    margin: 30px auto 0;
+    padding: 30px;
+    border-radius: 20px;
+    background-color: white;
+    color: #312e46;
+}
+
+.ux-score-circle {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    width: 150px;
+    height: 150px;
+    margin: 25px auto;
+    padding-top: 48px;
+    border: 10px solid #9a6de0;
+    border-radius: 50%;
+}
+
+#uxTotalScore {
+    font-size: 48px;
+    font-weight: bold;
+    color: #7047b8;
+}
+
+.ux-score-circle small {
+    font-size: 18px;
+}
+
+.ux-result-card h4 {
+    margin: 30px 0 20px;
+    font-size: 22px;
+}
+
+#uxStructureBar,
+#uxUserBar,
+#uxPrototypeBar {
+    background: linear-gradient(90deg, #7047b8, #b58ee8);
 }
