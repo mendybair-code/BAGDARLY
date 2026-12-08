@@ -292,4 +292,235 @@ footer {
     main h1 { font-size: 32px; }
     .page-builder, .ux-builder { grid-template-columns: 1fr; }
     .ux-prototype { grid-template-columns: 1fr; }
+}.teacher-section {
+    background-color: #fff8e7;
+    text-align: center;
+}
+
+.teacher-section h3 {
+    margin-bottom: 15px;
+    color: #d97706;
+}
+
+.teacher-options {
+    max-width: 750px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+.teacher-options label {
+    display: block;
+    margin-bottom: 12px;
+    padding: 16px;
+    border: 2px solid #f5cf83;
+    border-radius: 12px;
+    background-color: white;
+    cursor: pointer;
+}
+
+.teacher-options label:hover {
+    border-color: #d97706;
+    background-color: #fff3cf;
+}
+
+.teacher-options input {
+    margin-right: 12px;
+    transform: scale(1.3);
+}
+
+#checkTeacherAnswer,
+#resetTeacherTask {
+    margin: 10px 5px;
+}
+
+#resetTeacherTask {
+    background-color: #64748b;
+}
+
+#teacherTaskResult {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}.teacher-builder-section {
+    background-color: #fff8e7;
+    text-align: center;
+}
+
+.teacher-builder-section h3 {
+    margin-bottom: 15px;
+    color: #d97706;
+}
+
+.teacher-builder {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 1050px;
+    margin: 30px auto;
+}
+
+.teacher-form,
+.lesson-preview {
+    padding: 25px;
+    border-radius: 18px;
+    background-color: white;
+    box-shadow: 0 8px 25px rgba(217, 119, 6, 0.15);
+}
+
+.teacher-form {
+    text-align: left;
+}
+
+.teacher-form label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+.teacher-form input,
+.teacher-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #f5cf83;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.teacher-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+#createLessonPlan,
+#resetLessonPlan {
+    margin: 20px 5px 0 0;
+}
+
+#createLessonPlan {
+    background-color: #d97706;
+}
+
+#resetLessonPlan {
+    background-color: #64748b;
+}
+
+.lesson-preview {
+    min-height: 380px;
+    text-align: left;
+}
+
+.lesson-preview h3 {
+    margin-bottom: 20px;
+    text-align: center;
+    color: #d97706;
+}
+
+.lesson-preview p {
+    margin: 15px 0;
+}
+
+#lessonPlanResult {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+@media (max-width: 800px) {
+    .teacher-builder {
+        grid-template-columns: 1fr;
+    }
+}.teacher-feedback-options {
+    max-width: 800px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+.teacher-feedback-options label {
+    display: block;
+    margin-bottom: 12px;
+    padding: 16px;
+    border: 2px solid #f5cf83;
+    border-radius: 12px;
+    background-color: white;
+    cursor: pointer;
+}
+
+.teacher-feedback-options label:hover {
+    border-color: #d97706;
+    background-color: #fff3cf;
+}
+
+.teacher-feedback-options input {
+    margin-right: 12px;
+    transform: scale(1.3);
+}
+
+#checkFeedback,
+#resetFeedback {
+    margin: 10px 5px;
+}
+
+#checkFeedback {
+    background-color: #d97706;
+}
+
+#resetFeedback {
+    background-color: #64748b;
+}
+
+#feedbackResult {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}.teacher-result-section {
+    background: linear-gradient(135deg, #d97706, #f5b942);
+    color: white;
+    text-align: center;
+}
+
+.teacher-result-section h2 {
+    color: white;
+}
+
+.teacher-result-card {
+    display: none;
+    max-width: 650px;
+    margin: 30px auto 0;
+    padding: 30px;
+    border-radius: 20px;
+    background-color: white;
+    color: #4a3418;
+}
+
+.teacher-score-circle {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    width: 150px;
+    height: 150px;
+    margin: 25px auto;
+    padding-top: 48px;
+    border: 10px solid #f5b942;
+    border-radius: 50%;
+}
+
+#teacherTotalScore {
+    font-size: 48px;
+    font-weight: bold;
+    color: #d97706;
+}
+
+.teacher-score-circle small {
+    font-size: 18px;
+}
+
+.teacher-result-card h4 {
+    margin: 30px 0 20px;
+    font-size: 22px;
+}
+
+#teacherExplainBar,
+#teacherPlanBar,
+#teacherFeedbackBar {
+    background: linear-gradient(90deg, #d97706, #f5b942);
 }

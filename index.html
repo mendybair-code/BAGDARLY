@@ -47,6 +47,31 @@
             <p>Веб-сайттың пайдаланушы көретін бөлігін жасайтын маман.</p>
             <button><a href="#tapsyrma" class="start-link">Тапсырманы бастау</a></button>
         </div>
+        <div class="card">
+    <h3>UX/UI дизайнер</h3>
+
+    <p>
+        Цифрлық өнімнің сыртқы көрінісі мен
+        пайдалануға ыңғайлылығын жобалайтын маман.
+    </p>
+
+    <a href="#uxTask1" class="start-link">
+        Тапсырманы бастау
+    </a>
+</div>
+
+<div class="card">
+    <h3>Бастауыш сынып мұғалімі</h3>
+
+    <p>
+        Балаларға білімді түсінікті жеткізіп,
+        қолдау көрсететін маман.
+    </p>
+
+    <a href="#teacherTask1" class="start-link">
+        Тапсырманы бастау
+    </a>
+</div>
     </section>
 
     <section id="tapsyrma" class="task-section">
@@ -384,6 +409,182 @@
             <span>Прототип жасау</span>
             <div class="progress">
                 <div id="uxPrototypeBar"></div>
+            </div>
+        </div>
+    </div>
+</section><section id="teacherTask1" class="teacher-section">
+    <h2>Бастауыш сынып мұғалімі: 1-тапсырма</h2>
+    <h3>«Балаға түсіндір»</h3>
+
+    <p class="task-info">
+        8 жастағы оқушы 7 + 5 есебін түсінбей отыр.
+        Ең түсінікті түсіндіру жолын таңдаңыз.
+    </p>
+
+    <div class="teacher-options">
+        <label>
+            <input type="radio" name="teacherAnswer" value="wrong">
+            Жауабы 12. Осыны жаттап ал.
+        </label>
+
+        <label>
+            <input type="radio" name="teacherAnswer" value="correct">
+            7 санына алдымен 3-ті қосып, 10 аламыз.
+            Қалған 2-ні қосқанда 12 болады.
+        </label>
+
+        <label>
+            <input type="radio" name="teacherAnswer" value="wrong">
+            Бұл оңай есеп, өзің шығару керексің.
+        </label>
+
+        <label>
+            <input type="radio" name="teacherAnswer" value="wrong">
+            Қосудың қасиеттерін формула арқылы қолдан.
+        </label>
+    </div>
+
+    <button id="checkTeacherAnswer">Жауапты тексеру</button>
+    <button id="resetTeacherTask">Қайта бастау</button>
+
+    <p id="teacherTaskResult"></p>
+</section><section id="teacherTask2" class="teacher-builder-section">
+    <h2>Бастауыш сынып мұғалімі: 2-тапсырма</h2>
+    <h3>«Шағын сабақ құрастыр»</h3>
+
+    <p class="task-info">
+        Бастауыш сынып оқушысына арналған қысқа сабақ жоспарын толтырыңыз.
+    </p>
+
+    <div class="teacher-builder">
+        <div class="teacher-form">
+            <label for="lessonTopic">Сабақ тақырыбы:</label>
+            <input
+                type="text"
+                id="lessonTopic"
+                placeholder="Мысалы: 10 көлеміндегі сандарды қосу"
+            >
+
+            <label for="lessonGoal">Сабақ мақсаты:</label>
+            <textarea
+                id="lessonGoal"
+                placeholder="Оқушы сабақ соңында нені білуі керек?"
+            ></textarea>
+
+            <label for="lessonActivity">Оқушы орындайтын әрекет:</label>
+            <textarea
+                id="lessonActivity"
+                placeholder="Ойын, карточка немесе шағын тапсырма"
+            ></textarea>
+
+            <label for="lessonQuestion">Тексеру сұрағы:</label>
+            <input
+                type="text"
+                id="lessonQuestion"
+                placeholder="Оқушының түсінгенін қалай тексересіз?"
+            >
+
+            <button id="createLessonPlan">
+                Сабақ жоспарын жасау
+            </button>
+
+            <button id="resetLessonPlan">
+                Қайта бастау
+            </button>
+
+            <p id="lessonPlanResult"></p>
+        </div>
+
+        <div id="lessonPreview" class="lesson-preview">
+            <p>Дайын сабақ жоспары осы жерде көрсетіледі.</p>
+        </div>
+    </div>
+</section><section id="teacherTask3" class="teacher-section">
+    <h2>Бастауыш сынып мұғалімі: 3-тапсырма</h2>
+    <h3>«Қатеге көмектес»</h3>
+
+    <p class="task-info">
+        Оқушы 9 + 6 = 14 деп қате жауап берді.
+        Мұғалімнің ең дұрыс кері байланысын таңдаңыз.
+    </p>
+
+    <div class="teacher-feedback-options">
+        <label>
+            <input type="radio" name="feedbackAnswer" value="wrong">
+            Қате! Мұндай оңай есепті қалай білмейсің?
+        </label>
+
+        <label>
+            <input type="radio" name="feedbackAnswer" value="correct">
+            Жақсы әрекет жасадың. Енді 9-ға алдымен 1 қосып,
+            10 жасайық. Қалған 5-ті қоссақ, қандай сан шығады?
+        </label>
+
+        <label>
+            <input type="radio" name="feedbackAnswer" value="wrong">
+            Дұрыс жауабы — 15. Дәптерге көшіріп жаз.
+        </label>
+
+        <label>
+            <input type="radio" name="feedbackAnswer" value="wrong">
+            Басқа оқушы жауап берсін, сен отыра бер.
+        </label>
+    </div>
+
+    <button id="checkFeedback">
+        Жауапты тексеру
+    </button>
+
+    <button id="resetFeedback">
+        Қайта бастау
+    </button>
+
+    <p id="feedbackResult"></p>
+</section><section id="teacherFinalResult" class="teacher-result-section">
+    <h2>Бастауыш сынып мұғалімі: қорытынды нәтиже</h2>
+
+    <p>
+        Үш тапсырманы аяқтағаннан кейін нәтижеңізді көріңіз.
+    </p>
+
+    <button id="showTeacherResult">
+        Нәтижені көрсету
+    </button>
+
+    <div id="teacherResultCard" class="teacher-result-card">
+        <h3>Сіздің нәтижеңіз</h3>
+
+        <div class="teacher-score-circle">
+            <span id="teacherTotalScore">0</span>
+            <small>/ 100</small>
+        </div>
+
+        <h3 id="teacherResultTitle">Нәтиже дайын емес</h3>
+
+        <p id="teacherResultText">
+            Алдымен үш тапсырманы толық орындаңыз.
+        </p>
+
+        <h4>Қабілет картасы</h4>
+
+        <div class="ability">
+            <span>Түсіндіру айқындығы</span>
+            <div class="progress">
+                <div id="teacherExplainBar"></div>
+            </div>
+        </div>
+
+        <div class="ability">
+            <span>Сабақты жоспарлау</span>
+            <div class="progress">
+                <div id="teacherPlanBar"></div>
+            </div>
+        </div>
+
+        <div class="ability">
+            <span>Қолдаушы кері байланыс</span>
+            <div class="progress">
+                <div id="teacherFeedbackBar"></div>
             </div>
         </div>
     </div>

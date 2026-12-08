@@ -498,4 +498,261 @@ showUxResult.addEventListener("click", function () {
 
     document.getElementById("uxPrototypeBar").style.width =
         uxThirdScore === 50 ? "100%" : "20%";
+});const checkTeacherAnswer =
+    document.getElementById("checkTeacherAnswer");
+
+const resetTeacherTask =
+    document.getElementById("resetTeacherTask");
+
+const teacherTaskResult =
+    document.getElementById("teacherTaskResult");
+
+const teacherAnswers = document.querySelectorAll(
+    "input[name='teacherAnswer']"
+);
+
+checkTeacherAnswer.addEventListener("click", function () {
+    const selectedAnswer = document.querySelector(
+        "input[name='teacherAnswer']:checked"
+    );
+
+    if (!selectedAnswer) {
+        teacherTaskResult.textContent =
+            "Алдымен бір жауапты таңдаңыз.";
+        teacherTaskResult.style.color = "#d97706";
+        return;
+    }
+
+    if (selectedAnswer.value === "correct") {
+        teacherTaskResult.textContent =
+            "Дұрыс! Сіз 25 ұпай жинадыңыз.";
+        teacherTaskResult.style.color = "green";
+    } else {
+        teacherTaskResult.textContent =
+            "Бұл түсіндіру балаға қолайсыз. Қайта байқап көріңіз.";
+        teacherTaskResult.style.color = "red";
+    }
+});
+
+resetTeacherTask.addEventListener("click", function () {
+    teacherAnswers.forEach(function (answer) {
+        answer.checked = false;
+    });
+
+    teacherTaskResult.textContent = "";
+});const lessonTopic =
+    document.getElementById("lessonTopic");
+
+const lessonGoal =
+    document.getElementById("lessonGoal");
+
+const lessonActivity =
+    document.getElementById("lessonActivity");
+
+const lessonQuestion =
+    document.getElementById("lessonQuestion");
+
+const createLessonPlan =
+    document.getElementById("createLessonPlan");
+
+const resetLessonPlan =
+    document.getElementById("resetLessonPlan");
+
+const lessonPreview =
+    document.getElementById("lessonPreview");
+
+const lessonPlanResult =
+    document.getElementById("lessonPlanResult");
+
+createLessonPlan.addEventListener("click", function () {
+    if (
+        lessonTopic.value.trim() === "" ||
+        lessonGoal.value.trim() === "" ||
+        lessonActivity.value.trim() === "" ||
+        lessonQuestion.value.trim() === ""
+    ) {
+        lessonPlanResult.textContent =
+            "Барлық жолды толтырыңыз.";
+        lessonPlanResult.style.color = "#d97706";
+        return;
+    }
+
+    lessonPreview.innerHTML = `
+        <h3>${lessonTopic.value}</h3>
+
+        <p>
+            <strong>Сабақ мақсаты:</strong><br>
+            ${lessonGoal.value}
+        </p>
+
+        <p>
+            <strong>Оқушы әрекеті:</strong><br>
+            ${lessonActivity.value}
+        </p>
+
+        <p>
+            <strong>Тексеру сұрағы:</strong><br>
+            ${lessonQuestion.value}
+        </p>
+    `;
+
+    lessonPlanResult.textContent =
+        "Сабақ жоспары дайын! Сіз 35 ұпай жинадыңыз.";
+    lessonPlanResult.style.color = "green";
+});
+
+resetLessonPlan.addEventListener("click", function () {
+    lessonTopic.value = "";
+    lessonGoal.value = "";
+    lessonActivity.value = "";
+    lessonQuestion.value = "";
+
+    lessonPreview.innerHTML =
+        "<p>Дайын сабақ жоспары осы жерде көрсетіледі.</p>";
+
+    lessonPlanResult.textContent = "";
+});const checkFeedback =
+    document.getElementById("checkFeedback");
+
+const resetFeedback =
+    document.getElementById("resetFeedback");
+
+const feedbackResult =
+    document.getElementById("feedbackResult");
+
+const feedbackAnswers = document.querySelectorAll(
+    "input[name='feedbackAnswer']"
+);
+
+checkFeedback.addEventListener("click", function () {
+    const selectedFeedback = document.querySelector(
+        "input[name='feedbackAnswer']:checked"
+    );
+
+    if (!selectedFeedback) {
+        feedbackResult.textContent =
+            "Алдымен бір жауапты таңдаңыз.";
+        feedbackResult.style.color = "#d97706";
+        return;
+    }
+
+    if (selectedFeedback.value === "correct") {
+        feedbackResult.textContent =
+            "Дұрыс! Сіз 40 ұпай жинадыңыз.";
+        feedbackResult.style.color = "green";
+    } else {
+        feedbackResult.textContent =
+            "Бұл жауап оқушыға қолдау көрсетпейді. Қайта байқап көріңіз.";
+        feedbackResult.style.color = "red";
+    }
+});
+
+resetFeedback.addEventListener("click", function () {
+    feedbackAnswers.forEach(function (answer) {
+        answer.checked = false;
+    });
+
+    feedbackResult.textContent = "";
+});let teacherFirstScore = 0;
+let teacherSecondScore = 0;
+let teacherThirdScore = 0;
+
+checkTeacherAnswer.addEventListener("click", function () {
+    const selected = document.querySelector(
+        "input[name='teacherAnswer']:checked"
+    );
+
+    teacherFirstScore =
+        selected && selected.value === "correct" ? 25 : 0;
+});
+
+resetTeacherTask.addEventListener("click", function () {
+    teacherFirstScore = 0;
+});
+
+createLessonPlan.addEventListener("click", function () {
+    const completed =
+        lessonTopic.value.trim() !== "" &&
+        lessonGoal.value.trim() !== "" &&
+        lessonActivity.value.trim() !== "" &&
+        lessonQuestion.value.trim() !== "";
+
+    teacherSecondScore = completed ? 35 : 0;
+});
+
+resetLessonPlan.addEventListener("click", function () {
+    teacherSecondScore = 0;
+});
+
+checkFeedback.addEventListener("click", function () {
+    const selected = document.querySelector(
+        "input[name='feedbackAnswer']:checked"
+    );
+
+    teacherThirdScore =
+        selected && selected.value === "correct" ? 40 : 0;
+});
+
+resetFeedback.addEventListener("click", function () {
+    teacherThirdScore = 0;
+});
+
+const showTeacherResult =
+    document.getElementById("showTeacherResult");
+
+const teacherResultCard =
+    document.getElementById("teacherResultCard");
+
+const teacherTotalScore =
+    document.getElementById("teacherTotalScore");
+
+const teacherResultTitle =
+    document.getElementById("teacherResultTitle");
+
+const teacherResultText =
+    document.getElementById("teacherResultText");
+
+showTeacherResult.addEventListener("click", function () {
+    const total =
+        teacherFirstScore +
+        teacherSecondScore +
+        teacherThirdScore;
+
+    teacherResultCard.style.display = "block";
+    teacherTotalScore.textContent = total;
+
+    if (total === 100) {
+        teacherResultTitle.textContent =
+            "Өте жақсы нәтиже!";
+
+        teacherResultText.textContent =
+            "Сізде түсінікті жеткізу, сабақты жоспарлау және оқушыға қолдау көрсету қабілеттері байқалды.";
+    } else if (total >= 60) {
+        teacherResultTitle.textContent =
+            "Жақсы нәтиже!";
+
+        teacherResultText.textContent =
+            "Сізде педагогикалық бағытқа қажетті кейбір қабілеттер байқалды.";
+    } else if (total > 0) {
+        teacherResultTitle.textContent =
+            "Жақсы бастама!";
+
+        teacherResultText.textContent =
+            "Қалған тапсырмаларды орындап, нәтижеңізді жақсартыңыз.";
+    } else {
+        teacherResultTitle.textContent =
+            "Тапсырмалар аяқталмаған";
+
+        teacherResultText.textContent =
+            "Алдымен үш тапсырманы орындаңыз.";
+    }
+
+    document.getElementById("teacherExplainBar").style.width =
+        teacherFirstScore === 25 ? "100%" : "20%";
+
+    document.getElementById("teacherPlanBar").style.width =
+        teacherSecondScore === 35 ? "100%" : "20%";
+
+    document.getElementById("teacherFeedbackBar").style.width =
+        teacherThirdScore === 40 ? "100%" : "20%";
 });
