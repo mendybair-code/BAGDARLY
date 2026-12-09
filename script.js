@@ -1064,4 +1064,825 @@ showMarketingResult.addEventListener("click", function () {
 
     document.getElementById("financeBar").style.width =
         marketingThirdScore === 35 ? "100%" : "20%";
+});const checkFactAnswer =
+    document.getElementById("checkFactAnswer");
+
+const resetFactTask =
+    document.getElementById("resetFactTask");
+
+const factTaskResult =
+    document.getElementById("factTaskResult");
+
+const factAnswers = document.querySelectorAll(
+    "input[name='factAnswer']"
+);
+
+checkFactAnswer.addEventListener("click", function () {
+    const selectedFact = document.querySelector(
+        "input[name='factAnswer']:checked"
+    );
+
+    if (!selectedFact) {
+        factTaskResult.textContent =
+            "Алдымен бір жауапты таңдаңыз.";
+        factTaskResult.style.color = "#d97706";
+        return;
+    }
+
+    if (selectedFact.value === "correct") {
+        factTaskResult.textContent =
+            "Дұрыс! Сіз 30 ұпай жинадыңыз.";
+        factTaskResult.style.color = "green";
+    } else {
+        factTaskResult.textContent =
+            "Ақпарат жеткілікті тексерілмеді. Қайта байқап көріңіз.";
+        factTaskResult.style.color = "red";
+    }
+});
+
+resetFactTask.addEventListener("click", function () {
+    factAnswers.forEach(function (answer) {
+        answer.checked = false;
+    });
+
+    factTaskResult.textContent = "";
+});const checkNewsFacts =
+    document.getElementById("checkNewsFacts");
+
+const resetNewsFacts =
+    document.getElementById("resetNewsFacts");
+
+const newsFactsResult =
+    document.getElementById("newsFactsResult");
+
+const newsFactCheckboxes = document.querySelectorAll(
+    ".news-facts input[type='checkbox']"
+);
+
+checkNewsFacts.addEventListener("click", function () {
+    const selectedFacts = document.querySelectorAll(
+        ".news-facts input[type='checkbox']:checked"
+    );
+
+    if (selectedFacts.length !== 4) {
+        newsFactsResult.textContent =
+            "Дәл 4 маңызды деректі таңдаңыз.";
+        newsFactsResult.style.color = "#d97706";
+        return;
+    }
+
+    const allFactsCorrect = Array.from(selectedFacts).every(
+        function (checkbox) {
+            return checkbox.value === "correct";
+        }
+    );
+
+    if (allFactsCorrect) {
+        newsFactsResult.textContent =
+            "Дұрыс! Сіз 35 ұпай жинадыңыз.";
+        newsFactsResult.style.color = "green";
+    } else {
+        newsFactsResult.textContent =
+            "Таңдалған деректердің бірі жаңалық үшін маңызды емес. Қайта байқап көріңіз.";
+        newsFactsResult.style.color = "red";
+    }
+});
+
+resetNewsFacts.addEventListener("click", function () {
+    newsFactCheckboxes.forEach(function (checkbox) {
+        checkbox.checked = false;
+    });
+
+    newsFactsResult.textContent = "";
+});const newsTitle =
+    document.getElementById("newsTitle");
+
+const newsLead =
+    document.getElementById("newsLead");
+
+const newsBody =
+    document.getElementById("newsBody");
+
+const createNews =
+    document.getElementById("createNews");
+
+const resetNews =
+    document.getElementById("resetNews");
+
+const newsPreview =
+    document.getElementById("newsPreview");
+
+const createNewsResult =
+    document.getElementById("createNewsResult");
+
+createNews.addEventListener("click", function () {
+    if (
+        newsTitle.value.trim().length < 5 ||
+        newsLead.value.trim().length < 20 ||
+        newsBody.value.trim().length < 30
+    ) {
+        createNewsResult.textContent =
+            "Барлық бөлімді толық әрі түсінікті жазыңыз.";
+        createNewsResult.style.color = "#d97706";
+        return;
+    }
+
+    newsPreview.innerHTML = `
+        <h3>${newsTitle.value}</h3>
+
+        <p>
+            <strong>${newsLead.value}</strong>
+        </p>
+
+        <p>${newsBody.value}</p>
+    `;
+
+    createNewsResult.textContent =
+        "Жаңалық дайын! Сіз 35 ұпай жинадыңыз.";
+    createNewsResult.style.color = "green";
+});
+
+resetNews.addEventListener("click", function () {
+    newsTitle.value = "";
+    newsLead.value = "";
+    newsBody.value = "";
+
+    newsPreview.innerHTML =
+        "<p>Дайын жаңалық осы жерде көрсетіледі.</p>";
+
+    createNewsResult.textContent = "";
+});let journalistFirstScore = 0;
+let journalistSecondScore = 0;
+let journalistThirdScore = 0;
+
+checkFactAnswer.addEventListener("click", function () {
+    const selected = document.querySelector(
+        "input[name='factAnswer']:checked"
+    );
+
+    journalistFirstScore =
+        selected && selected.value === "correct" ? 30 : 0;
+});
+
+resetFactTask.addEventListener("click", function () {
+    journalistFirstScore = 0;
+});
+
+checkNewsFacts.addEventListener("click", function () {
+    const selected = document.querySelectorAll(
+        ".news-facts input[type='checkbox']:checked"
+    );
+
+    const isCorrect =
+        selected.length === 4 &&
+        Array.from(selected).every(function (checkbox) {
+            return checkbox.value === "correct";
+        });
+
+    journalistSecondScore = isCorrect ? 35 : 0;
+});
+
+resetNewsFacts.addEventListener("click", function () {
+    journalistSecondScore = 0;
+});
+
+createNews.addEventListener("click", function () {
+    const completed =
+        newsTitle.value.trim().length >= 5 &&
+        newsLead.value.trim().length >= 20 &&
+        newsBody.value.trim().length >= 30;
+
+    journalistThirdScore = completed ? 35 : 0;
+});
+
+resetNews.addEventListener("click", function () {
+    journalistThirdScore = 0;
+});
+
+const showJournalistResult =
+    document.getElementById("showJournalistResult");
+
+const journalistResultCard =
+    document.getElementById("journalistResultCard");
+
+const journalistTotalScore =
+    document.getElementById("journalistTotalScore");
+
+const journalistResultTitle =
+    document.getElementById("journalistResultTitle");
+
+const journalistResultText =
+    document.getElementById("journalistResultText");
+
+showJournalistResult.addEventListener("click", function () {
+    const total =
+        journalistFirstScore +
+        journalistSecondScore +
+        journalistThirdScore;
+
+    journalistResultCard.style.display = "block";
+    journalistTotalScore.textContent = total;
+
+    if (total === 100) {
+        journalistResultTitle.textContent =
+            "Өте жақсы нәтиже!";
+
+        journalistResultText.textContent =
+            "Сізде ақпаратты тексеру, маңызды деректерді іріктеу және жаңалықты сауатты жазу қабілеттері байқалды.";
+    } else if (total >= 60) {
+        journalistResultTitle.textContent =
+            "Жақсы нәтиже!";
+
+        journalistResultText.textContent =
+            "Сізде журналистика бағытына қажетті кейбір қабілеттер байқалды.";
+    } else if (total > 0) {
+        journalistResultTitle.textContent =
+            "Жақсы бастама!";
+
+        journalistResultText.textContent =
+            "Қалған тапсырмаларды орындап, нәтижеңізді жақсартыңыз.";
+    } else {
+        journalistResultTitle.textContent =
+            "Тапсырмалар аяқталмаған";
+
+        journalistResultText.textContent =
+            "Алдымен үш тапсырманы орындаңыз.";
+    }
+
+    document.getElementById("factCheckBar").style.width =
+        journalistFirstScore === 30 ? "100%" : "20%";
+
+    document.getElementById("newsSelectionBar").style.width =
+        journalistSecondScore === 35 ? "100%" : "20%";
+
+    document.getElementById("newsWritingBar").style.width =
+        journalistThirdScore === 35 ? "100%" : "20%";
+});// Дәрігер: 1-тапсырма
+let doctorFirstScore = 0;
+let doctorSelectedSteps = [];
+
+const doctorSteps = document.querySelectorAll(".doctor-step");
+const doctorAnswerList = document.getElementById("doctorAnswerList");
+const doctorTask1Result = document.getElementById("doctorTask1Result");
+
+doctorSteps.forEach((button) => {
+    button.addEventListener("click", () => {
+        if (button.classList.contains("selected")) return;
+
+        button.classList.add("selected");
+        doctorSelectedSteps.push(Number(button.dataset.order));
+
+        const item = document.createElement("li");
+        item.textContent = button.textContent.trim();
+        doctorAnswerList.appendChild(item);
+    });
+});
+
+document.getElementById("checkDoctorTask1").addEventListener("click", () => {
+    if (doctorSelectedSteps.length < 3) {
+        doctorTask1Result.textContent =
+            "Алдымен үш әрекетті де таңдаңыз.";
+        return;
+    }
+
+    const correctOrder = [1, 2, 3];
+
+    const isCorrect = doctorSelectedSteps.every(
+        (step, index) => step === correctOrder[index]
+    );
+
+    if (isCorrect) {
+        doctorFirstScore = 30;
+        doctorTask1Result.textContent =
+            "Дұрыс! Науқастың қауіпсіздігін бірінші орынға қойдыңыз. Сіз 30 ұпай жинадыңыз.";
+    } else {
+        doctorFirstScore = 0;
+        doctorTask1Result.textContent =
+            "Реті дұрыс емес. Қайтадан байқап көріңіз.";
+    }
+});
+
+document.getElementById("resetDoctorTask1").addEventListener("click", () => {
+    doctorSelectedSteps = [];
+    doctorFirstScore = 0;
+    doctorAnswerList.innerHTML = "";
+    doctorTask1Result.textContent = "";
+
+    doctorSteps.forEach((button) => {
+        button.classList.remove("selected");
+    });
+});// Дәрігер: 2-тапсырма
+let doctorSecondScore = 0;
+
+const doctorTools = document.querySelectorAll(".doctor-tool");
+const doctorTask2Result = document.getElementById("doctorTask2Result");
+
+document.getElementById("checkDoctorTask2").addEventListener("click", () => {
+    const selectedTools = [...doctorTools].filter(
+        (tool) => tool.checked
+    );
+
+    if (selectedTools.length !== 4) {
+        doctorTask2Result.textContent =
+            "Сөмкеге дәл 4 құрал таңдау керек.";
+        return;
+    }
+
+    const allCorrect = selectedTools.every(
+        (tool) => tool.value === "correct"
+    );
+
+    if (allCorrect) {
+        doctorSecondScore = 35;
+        doctorTask2Result.textContent =
+            "Керемет! Дәрігер сөмкесі дұрыс жиналды. Сіз 35 ұпай жинадыңыз.";
+    } else {
+        doctorSecondScore = 0;
+        doctorTask2Result.textContent =
+            "Сөмкеде артық зат бар. Қайтадан байқап көріңіз.";
+    }
+});
+
+document.getElementById("resetDoctorTask2").addEventListener("click", () => {
+    doctorTools.forEach((tool) => {
+        tool.checked = false;
+    });
+
+    doctorSecondScore = 0;
+    doctorTask2Result.textContent = "";
+});// Дәрігер: 3-тапсырма
+let doctorThirdScore = 0;
+
+const doctorTask3Result =
+    document.getElementById("doctorTask3Result");
+
+document.getElementById("checkDoctorTask3").addEventListener("click", () => {
+    const answer1 =
+        document.querySelector('input[name="doctorQ1"]:checked');
+    const answer2 =
+        document.querySelector('input[name="doctorQ2"]:checked');
+    const answer3 =
+        document.querySelector('input[name="doctorQ3"]:checked');
+
+    if (!answer1 || !answer2 || !answer3) {
+        doctorTask3Result.textContent =
+            "Алдымен барлық үш кезеңге жауап беріңіз.";
+        return;
+    }
+
+    const allCorrect =
+        answer1.value === "correct" &&
+        answer2.value === "correct" &&
+        answer3.value === "correct";
+
+    if (allCorrect) {
+        doctorThirdScore = 35;
+        doctorTask3Result.textContent =
+            "Миссия сәтті аяқталды! Сіз қауіпсіз шешім қабылдап, 35 ұпай жинадыңыз.";
+    } else {
+        doctorThirdScore = 0;
+        doctorTask3Result.textContent =
+            "Шешімдердің біреуі қауіпсіз емес. Қайтадан байқап көріңіз.";
+    }
+});
+
+document.getElementById("resetDoctorTask3").addEventListener("click", () => {
+    document
+        .querySelectorAll('input[name="doctorQ1"], input[name="doctorQ2"], input[name="doctorQ3"]')
+        .forEach((answer) => {
+            answer.checked = false;
+        });
+
+    doctorThirdScore = 0;
+    doctorTask3Result.textContent = "";
+});// Дәрігер: қорытынды нәтиже
+const showDoctorResult =
+    document.getElementById("showDoctorResult");
+
+const doctorResultCard =
+    document.getElementById("doctorResultCard");
+
+const doctorTotalScore =
+    document.getElementById("doctorTotalScore");
+
+const doctorResultTitle =
+    document.getElementById("doctorResultTitle");
+
+const doctorResultText =
+    document.getElementById("doctorResultText");
+
+showDoctorResult.addEventListener("click", () => {
+    const total =
+        doctorFirstScore +
+        doctorSecondScore +
+        doctorThirdScore;
+
+    doctorResultCard.style.display = "block";
+    doctorTotalScore.textContent = total;
+
+    if (total === 100) {
+        doctorResultTitle.textContent =
+            "Өте жақсы нәтиже!";
+
+        doctorResultText.textContent =
+            "Сіз қауіпсіз шешім қабылдап, жауапкершілік таныттыңыз. Дәрігер мамандығына қажетті маңызды қабілеттеріңіз бар.";
+    } else if (total >= 65) {
+        doctorResultTitle.textContent =
+            "Жақсы нәтиже!";
+
+        doctorResultText.textContent =
+            "Сізде медицина бағытына қажетті қабілеттер бар. Қалған тапсырманы қайта орындап көріңіз.";
+    } else if (total > 0) {
+        doctorResultTitle.textContent =
+            "Жақсы бастама!";
+
+        doctorResultText.textContent =
+            "Қалған тапсырмаларды орындап, нәтижеңізді жақсартыңыз.";
+    } else {
+        doctorResultTitle.textContent =
+            "Нәтиже әлі дайын емес";
+
+        doctorResultText.textContent =
+            "Алдымен дәрігер мамандығының үш тапсырмасын орындаңыз.";
+    }
+});// Стоматолог: 1-тапсырма
+let dentistFirstScore = 0;
+
+const dentistMistakes =
+    document.querySelectorAll(".dentist-mistake");
+
+const dentistTask1Result =
+    document.getElementById("dentistTask1Result");
+
+document.getElementById("checkDentistTask1")
+    .addEventListener("click", () => {
+        const selectedMistakes = [...dentistMistakes].filter(
+            (item) => item.checked
+        );
+
+        if (selectedMistakes.length !== 5) {
+            dentistTask1Result.textContent =
+                "Дәл 5 қатені белгілеңіз.";
+            return;
+        }
+
+        const allCorrect = selectedMistakes.every(
+            (item) => item.value === "correct"
+        );
+
+        if (allCorrect) {
+            dentistFirstScore = 30;
+            dentistTask1Result.textContent =
+                "Тамаша! Сіз барлық қатені таптыңыз және 30 ұпай жинадыңыз.";
+        } else {
+            dentistFirstScore = 0;
+            dentistTask1Result.textContent =
+                "Белгіленген әрекеттердің арасында дұрыс әдет бар. Қайта тексеріңіз.";
+        }
+    });
+
+document.getElementById("resetDentistTask1")
+    .addEventListener("click", () => {
+        dentistMistakes.forEach((item) => {
+            item.checked = false;
+        });
+
+        dentistFirstScore = 0;
+        dentistTask1Result.textContent = "";
+    });// Стоматолог: 2-тапсырма
+let dentistSecondScore = 0;
+
+const dentistToolAnswers =
+    document.querySelectorAll(".dentist-tool-answer");
+
+const dentistTask2Result =
+    document.getElementById("dentistTask2Result");
+
+document.getElementById("checkDentistTask2")
+    .addEventListener("click", () => {
+        const allSelected = [...dentistToolAnswers].every(
+            (item) => item.value !== ""
+        );
+
+        if (!allSelected) {
+            dentistTask2Result.textContent =
+                "Алдымен барлық құралдың қызметін таңдаңыз.";
+            return;
+        }
+
+        const allCorrect = [...dentistToolAnswers].every(
+            (item) => item.value === item.dataset.correct
+        );
+
+        if (allCorrect) {
+            dentistSecondScore = 35;
+            dentistTask2Result.textContent =
+                "Керемет! Барлық құралды дұрыс таныдыңыз. Сіз 35 ұпай жинадыңыз.";
+        } else {
+            dentistSecondScore = 0;
+            dentistTask2Result.textContent =
+                "Кейбір құралдың қызметі дұрыс таңдалмаған. Қайта тексеріңіз.";
+        }
+    });
+
+document.getElementById("resetDentistTask2")
+    .addEventListener("click", () => {
+        dentistToolAnswers.forEach((item) => {
+            item.value = "";
+        });
+
+        dentistSecondScore = 0;
+        dentistTask2Result.textContent = "";
+    });// Стоматолог: 3-тапсырма
+let dentistThirdScore = 0;
+
+const dentistTask3Result =
+    document.getElementById("dentistTask3Result");
+
+document.getElementById("checkDentistTask3")
+    .addEventListener("click", () => {
+        const answer1 =
+            document.querySelector('input[name="dentistQ1"]:checked');
+        const answer2 =
+            document.querySelector('input[name="dentistQ2"]:checked');
+        const answer3 =
+            document.querySelector('input[name="dentistQ3"]:checked');
+
+        if (!answer1 || !answer2 || !answer3) {
+            dentistTask3Result.textContent =
+                "Алдымен барлық үш сұраққа жауап беріңіз.";
+            return;
+        }
+
+        const allCorrect =
+            answer1.value === "correct" &&
+            answer2.value === "correct" &&
+            answer3.value === "correct";
+
+        if (allCorrect) {
+            dentistThirdScore = 35;
+            dentistTask3Result.textContent =
+                "Күлімсіреу құтқарылды! Сіз пациентке дұрыс кеңес беріп, 35 ұпай жинадыңыз.";
+        } else {
+            dentistThirdScore = 0;
+            dentistTask3Result.textContent =
+                "Кеңестердің біреуі дұрыс емес. Қайтадан байқап көріңіз.";
+        }
+    });
+
+document.getElementById("resetDentistTask3")
+    .addEventListener("click", () => {
+        document.querySelectorAll(
+            'input[name="dentistQ1"], input[name="dentistQ2"], input[name="dentistQ3"]'
+        ).forEach((answer) => {
+            answer.checked = false;
+        });
+
+        dentistThirdScore = 0;
+        dentistTask3Result.textContent = "";
+    });// Стоматолог: қорытынды нәтиже
+const showDentistResult =
+    document.getElementById("showDentistResult");
+
+const dentistResultCard =
+    document.getElementById("dentistResultCard");
+
+const dentistTotalScore =
+    document.getElementById("dentistTotalScore");
+
+const dentistResultTitle =
+    document.getElementById("dentistResultTitle");
+
+const dentistResultText =
+    document.getElementById("dentistResultText");
+
+showDentistResult.addEventListener("click", () => {
+    const total =
+        dentistFirstScore +
+        dentistSecondScore +
+        dentistThirdScore;
+
+    dentistResultCard.style.display = "block";
+    dentistTotalScore.textContent = total;
+
+    if (total === 100) {
+        dentistResultTitle.textContent =
+            "Керемет нәтиже!";
+
+        dentistResultText.textContent =
+            "Сіз тіс күтіміндегі қателерді тауып, құралдарды танып, пациентке дұрыс кеңес бердіңіз. Стоматолог мамандығына қажетті маңызды қабілеттеріңіз бар.";
+    } else if (total >= 65) {
+        dentistResultTitle.textContent =
+            "Жақсы нәтиже!";
+
+        dentistResultText.textContent =
+            "Сізде стоматология бағытына қажетті қабілеттер бар. Қалған тапсырманы қайта орындап көріңіз.";
+    } else if (total > 0) {
+        dentistResultTitle.textContent =
+            "Жақсы бастама!";
+
+        dentistResultText.textContent =
+            "Қалған тапсырмаларды орындап, нәтижеңізді жақсартыңыз.";
+    } else {
+        dentistResultTitle.textContent =
+            "Нәтиже әлі дайын емес";
+
+        dentistResultText.textContent =
+            "Алдымен стоматолог мамандығының үш тапсырмасын орындаңыз.";
+    }
+});// Химик-технолог: 1-тапсырма
+let chemistFirstScore = 0;
+
+const chemistEquipment =
+    document.querySelectorAll(".chemist-equipment");
+
+const chemistTask1Result =
+    document.getElementById("chemistTask1Result");
+
+document.getElementById("checkChemistTask1")
+    .addEventListener("click", () => {
+        const selectedEquipment = [...chemistEquipment].filter(
+            (item) => item.checked
+        );
+
+        if (selectedEquipment.length !== 5) {
+            chemistTask1Result.textContent =
+                "Дәл 5 қорғаныс құралын таңдаңыз.";
+            return;
+        }
+
+        const allCorrect = selectedEquipment.every(
+            (item) => item.value === "correct"
+        );
+
+        if (allCorrect) {
+            chemistFirstScore = 30;
+            chemistTask1Result.textContent =
+                "Рұқсат берілді! Сіз қауіпсіздік құралдарын дұрыс таңдап, 30 ұпай жинадыңыз.";
+        } else {
+            chemistFirstScore = 0;
+            chemistTask1Result.textContent =
+                "Таңдалған заттардың арасында қауіпті немесе артық зат бар. Қайта тексеріңіз.";
+        }
+    });
+
+document.getElementById("resetChemistTask1")
+    .addEventListener("click", () => {
+        chemistEquipment.forEach((item) => {
+            item.checked = false;
+        });
+
+        chemistFirstScore = 0;
+        chemistTask1Result.textContent = "";
+    });// Химик-технолог: 2-тапсырма
+let chemistSecondScore = 0;
+let chemistSelectedStages = [];
+
+const chemistStages =
+    document.querySelectorAll(".chemist-stage");
+
+const chemistStageList =
+    document.getElementById("chemistStageList");
+
+const chemistTask2Result =
+    document.getElementById("chemistTask2Result");
+
+chemistStages.forEach((button) => {
+    button.addEventListener("click", () => {
+        if (button.classList.contains("selected")) return;
+
+        button.classList.add("selected");
+        chemistSelectedStages.push(Number(button.dataset.order));
+
+        const item = document.createElement("li");
+        item.textContent = button.textContent.trim();
+        chemistStageList.appendChild(item);
+    });
+});
+
+document.getElementById("checkChemistTask2")
+    .addEventListener("click", () => {
+        if (chemistSelectedStages.length !== 5) {
+            chemistTask2Result.textContent =
+                "Алдымен барлық 5 кезеңді таңдаңыз.";
+            return;
+        }
+
+        const correctOrder = [1, 2, 3, 4, 5];
+
+        const isCorrect = chemistSelectedStages.every(
+            (stage, index) => stage === correctOrder[index]
+        );
+
+        if (isCorrect) {
+            chemistSecondScore = 35;
+            chemistTask2Result.textContent =
+                "Өндіріс желісі сәтті іске қосылды! Сіз 35 ұпай жинадыңыз.";
+        } else {
+            chemistSecondScore = 0;
+            chemistTask2Result.textContent =
+                "Кезеңдердің реті дұрыс емес. Қайтадан байқап көріңіз.";
+        }
+    });
+
+document.getElementById("resetChemistTask2")
+    .addEventListener("click", () => {
+        chemistSelectedStages = [];
+        chemistSecondScore = 0;
+        chemistStageList.innerHTML = "";
+        chemistTask2Result.textContent = "";
+
+        chemistStages.forEach((button) => {
+            button.classList.remove("selected");
+        });
+    });// Химик-технолог: 3-тапсырма
+let chemistThirdScore = 0;
+
+const chemistTask3Result =
+    document.getElementById("chemistTask3Result");
+
+document.getElementById("checkChemistTask3")
+    .addEventListener("click", () => {
+        const selectedBatch =
+            document.querySelector(
+                'input[name="chemistBatch"]:checked'
+            );
+
+        if (!selectedBatch) {
+            chemistTask3Result.textContent =
+                "Алдымен бір партияны таңдаңыз.";
+            return;
+        }
+
+        if (selectedBatch.value === "correct") {
+            chemistThirdScore = 35;
+            chemistTask3Result.textContent =
+                "Зертханалық шешім дұрыс! B партиясы барлық талапқа сай. Сіз 35 ұпай жинадыңыз.";
+        } else {
+            chemistThirdScore = 0;
+            chemistTask3Result.textContent =
+                "Бұл партия талаптардың барлығына сай емес. Көрсеткіштерді қайта салыстырыңыз.";
+        }
+    });
+
+document.getElementById("resetChemistTask3")
+    .addEventListener("click", () => {
+        document.querySelectorAll(
+            'input[name="chemistBatch"]'
+        ).forEach((item) => {
+            item.checked = false;
+        });
+
+        chemistThirdScore = 0;
+        chemistTask3Result.textContent = "";
+    });// Химик-технолог: қорытынды нәтиже
+const showChemistResult =
+    document.getElementById("showChemistResult");
+
+const chemistResultCard =
+    document.getElementById("chemistResultCard");
+
+const chemistTotalScore =
+    document.getElementById("chemistTotalScore");
+
+const chemistResultTitle =
+    document.getElementById("chemistResultTitle");
+
+const chemistResultText =
+    document.getElementById("chemistResultText");
+
+showChemistResult.addEventListener("click", () => {
+    const total =
+        chemistFirstScore +
+        chemistSecondScore +
+        chemistThirdScore;
+
+    chemistResultCard.style.display = "block";
+    chemistTotalScore.textContent = total;
+
+    if (total === 100) {
+        chemistResultTitle.textContent =
+            "Өте жақсы нәтиже!";
+
+        chemistResultText.textContent =
+            "Сіз қауіпсіздік құралдарын дұрыс таңдап, өндіріс кезеңдерін реттеп, зертханалық көрсеткіштерді талдадыңыз. Химик-технолог мамандығына қажетті қабілеттеріңіз бар.";
+    } else if (total >= 65) {
+        chemistResultTitle.textContent =
+            "Жақсы нәтиже!";
+
+        chemistResultText.textContent =
+            "Сізде химиялық технология бағытына қажетті қабілеттер бар. Қалған тапсырманы қайта орындаңыз.";
+    } else if (total > 0) {
+        chemistResultTitle.textContent =
+            "Жақсы бастама!";
+
+        chemistResultText.textContent =
+            "Қалған тапсырмаларды орындап, нәтижеңізді жақсартыңыз.";
+    } else {
+        chemistResultTitle.textContent =
+            "Нәтиже әлі дайын емес";
+
+        chemistResultText.textContent =
+            "Алдымен химик-технолог мамандығының үш тапсырмасын орындаңыз.";
+    }
 });

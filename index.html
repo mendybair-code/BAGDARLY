@@ -83,8 +83,50 @@
     <a href="#marketingTask1" class="start-link">
         Тапсырманы бастау
     </a>
+</div> 
+<div class="card">
+    <h3>Журналист</h3>
+
+    <p>
+        Ақпаратты тексеріп, маңызды деректерді іріктеп,
+        қоғамға түсінікті әрі дәл жеткізетін маман.
+    </p>
+
+    <a href="#journalistTask1" class="start-link">
+        Тапсырманы бастау
+    </a>
 </div>
-    </section>
+    <div class="card">
+    <h3>Дәрігер</h3>
+    <p>
+        Науқастың жағдайын бағалап, адам денсаулығын қорғауға көмектесетін маман.
+    </p>
+    <a href="#doctorTask1" class="start-link">
+        Тапсырманы бастау
+    </a>
+</div><div class="card">
+    <h3>Стоматолог</h3>
+
+    <p>
+        Ауыз қуысы мен тіс саулығын тексеріп,
+        дұрыс күтім жасауға көмектесетін маман.
+    </p>
+
+    <a href="#dentistTask1" class="start-link">
+        Тапсырманы бастау
+    </a>
+</div><div class="card">
+    <h3>Химик-технолог</h3>
+
+    <p>
+        Өндірістегі химиялық үдерістерді бақылап,
+        өнім сапасы мен еңбек қауіпсіздігін қамтамасыз ететін маман.
+    </p>
+
+    <a href="#chemistTask1" class="start-link">
+        Тапсырманы бастау
+    </a>
+</div></section>
 
     <section id="tapsyrma" class="task-section">
     <h2>1-тапсырма: Сайт құрылымын жина</h2>
@@ -795,6 +837,815 @@
             <span>Қаржылық есеп</span>
             <div class="progress">
                 <div id="financeBar"></div>
+            </div>
+        </div>
+    </div>
+</section><section id="journalistTask1" class="journalist-section">
+    <h2>Журналист: 1-тапсырма</h2>
+    <h3>«Ақпаратты тексер»</h3>
+
+    <p class="task-info">
+        Әлеуметтік желіде «Ертең барлық мектепте сабақ болмайды»
+        деген хабарлама тарады. Журналист ең алдымен не істеуі керек?
+    </p>
+
+    <div class="journalist-options">
+        <label>
+            <input type="radio" name="factAnswer" value="wrong">
+            Хабарламаны бірден жаңалық ретінде жариялау.
+        </label>
+
+        <label>
+            <input type="radio" name="factAnswer" value="wrong">
+            Достарынан сұрап, олардың жауабына сену.
+        </label>
+
+        <label>
+            <input type="radio" name="factAnswer" value="correct">
+            Білім басқармасының ресми ақпаратын тексеріп,
+            жауапты мекемеге хабарласып растау.
+        </label>
+
+        <label>
+            <input type="radio" name="factAnswer" value="wrong">
+            Көп адам бөліскендіктен ақпаратты шын деп қабылдау.
+        </label>
+    </div>
+
+    <button id="checkFactAnswer">
+        Жауапты тексеру
+    </button>
+
+    <button id="resetFactTask">
+        Қайта бастау
+    </button>
+
+    <p id="factTaskResult"></p>
+</section><section id="journalistTask2" class="journalist-section">
+    <h2>Журналист: 2-тапсырма</h2>
+    <h3>«Маңызды деректерді таңда»</h3>
+
+    <p class="task-info">
+        Мектепте робототехника байқауы өтті.
+        Жаңалық мәтініне қажетті 4 маңызды деректі таңдаңыз.
+    </p>
+
+    <div class="news-facts">
+        <label>
+            <input type="checkbox" value="correct">
+            Байқау 9 желтоқсанда мектептің акт залында өтті.
+        </label>
+
+        <label>
+            <input type="checkbox" value="correct">
+            Байқауға 12 команда қатысты.
+        </label>
+
+        <label>
+            <input type="checkbox" value="wrong">
+            Жүргізушінің көйлегі көк түсті болды.
+        </label>
+
+        <label>
+            <input type="checkbox" value="correct">
+            Бірінші орынды «Жас инженерлер» командасы алды.
+        </label>
+
+        <label>
+            <input type="checkbox" value="correct">
+            Жеңімпаздар қалалық кезеңге жолдама алды.
+        </label>
+
+        <label>
+            <input type="checkbox" value="wrong">
+            Үзілісте қатысушылар шай ішті.
+        </label>
+    </div>
+
+    <button id="checkNewsFacts">
+        Жауапты тексеру
+    </button>
+
+    <button id="resetNewsFacts">
+        Қайта бастау
+    </button>
+
+    <p id="newsFactsResult"></p>
+</section><section id="journalistTask3" class="journalist-builder-section">
+    <h2>Журналист: 3-тапсырма</h2>
+    <h3>«Қысқа жаңалық жаз»</h3>
+
+    <p class="task-info">
+        Алдыңғы тапсырмадағы деректерді пайдаланып,
+        қысқа әрі бейтарап жаңалық мәтінін құрастырыңыз.
+    </p>
+
+    <div class="journalist-builder">
+        <div class="journalist-form">
+            <label for="newsTitle">Жаңалық тақырыбы:</label>
+            <input
+                type="text"
+                id="newsTitle"
+                placeholder="Қысқа және нақты тақырып"
+            >
+
+            <label for="newsLead">Кіріспе сөйлем:</label>
+            <textarea
+                id="newsLead"
+                placeholder="Не болды, қашан және қайда өтті?"
+            ></textarea>
+
+            <label for="newsBody">Негізгі мәтін:</label>
+            <textarea
+                id="newsBody"
+                placeholder="Қатысушылар, жеңімпаз және нәтиже туралы жазыңыз"
+            ></textarea>
+
+            <button id="createNews">
+                Жаңалықты жасау
+            </button>
+
+            <button id="resetNews">
+                Қайта бастау
+            </button>
+
+            <p id="createNewsResult"></p>
+        </div>
+
+        <article id="newsPreview" class="news-preview">
+            <p>Дайын жаңалық осы жерде көрсетіледі.</p>
+        </article>
+    </div>
+</section><section id="journalistFinalResult" class="journalist-result-section">
+    <h2>Журналист: қорытынды нәтиже</h2>
+
+    <p>
+        Үш тапсырманы аяқтағаннан кейін нәтижеңізді көріңіз.
+    </p>
+
+    <button id="showJournalistResult">
+        Нәтижені көрсету
+    </button>
+
+    <div id="journalistResultCard" class="journalist-result-card">
+        <h3>Сіздің нәтижеңіз</h3>
+
+        <div class="journalist-score-circle">
+            <span id="journalistTotalScore">0</span>
+            <small>/ 100</small>
+        </div>
+
+        <h3 id="journalistResultTitle">Нәтиже дайын емес</h3>
+
+        <p id="journalistResultText">
+            Алдымен үш тапсырманы толық орындаңыз.
+        </p>
+
+        <h4>Қабілет картасы</h4>
+
+        <div class="ability">
+            <span>Ақпаратты тексеру</span>
+            <div class="progress">
+                <div id="factCheckBar"></div>
+            </div>
+        </div>
+
+        <div class="ability">
+            <span>Маңызды деректерді іріктеу</span>
+            <div class="progress">
+                <div id="newsSelectionBar"></div>
+            </div>
+        </div>
+
+        <div class="ability">
+            <span>Сауатты әрі бейтарап жазу</span>
+            <div class="progress">
+                <div id="newsWritingBar"></div>
+            </div>
+        </div>
+    </div>
+</section><section id="doctorTask1" class="task-section">
+    <h2>Дәрігер: 1-тапсырма</h2>
+    <h3>🩺 Қабылдау бөлмесіндегі квест</h3>
+
+    <p>
+        Оқушының басы айналып, өзін әлсіз сезінді.
+        Дәрігер ретінде алғашқы қауіпсіз әрекеттерді дұрыс ретпен таңдаңыз.
+    </p>
+
+    <div id="doctorStepItems">
+        <button class="doctor-step" data-order="2">
+            Жағдайын және белгілерін сұрау
+        </button>
+
+        <button class="doctor-step" data-order="3">
+            Медицина қызметкеріне немесе жауапты ересекке хабарлау
+        </button>
+
+        <button class="doctor-step" data-order="1">
+            Оқушыны қауіпсіз жерге отырғызып, тыныштандыру
+        </button>
+    </div>
+
+    <div class="selected-box">
+        <p><strong>Сіз таңдаған әрекеттер:</strong></p>
+        <ol id="doctorAnswerList"></ol>
+    </div>
+
+    <button id="checkDoctorTask1">Жауапты тексеру</button>
+    <button id="resetDoctorTask1">Қайта бастау</button>
+
+    <p id="doctorTask1Result"></p>
+</section><section id="doctorTask2" class="task-section">
+    <h2>Дәрігер: 2-тапсырма</h2>
+    <h3>🎒 Дәрігер сөмкесін жина</h3>
+
+    <p>
+        Мектептегі медициналық тексеруге қажет
+        <strong>4 құралды</strong> таңдаңыз.
+        Артық заттардан сақ болыңыз!
+    </p>
+
+    <div class="doctor-tools">
+        <label>
+            <input type="checkbox" class="doctor-tool" value="correct">
+            🌡️ Термометр
+        </label>
+
+        <label>
+            <input type="checkbox" class="doctor-tool" value="wrong">
+            🍬 Кәмпит
+        </label>
+
+        <label>
+            <input type="checkbox" class="doctor-tool" value="correct">
+            🧤 Бір реттік қолғап
+        </label>
+
+        <label>
+            <input type="checkbox" class="doctor-tool" value="wrong">
+            🧸 Ойыншық
+        </label>
+
+        <label>
+            <input type="checkbox" class="doctor-tool" value="correct">
+            🩹 Таңғыш материал
+        </label>
+
+        <label>
+            <input type="checkbox" class="doctor-tool" value="wrong">
+            🌸 Иіссу
+        </label>
+
+        <label>
+            <input type="checkbox" class="doctor-tool" value="correct">
+            🧴 Қолға арналған антисептик
+        </label>
+    </div>
+
+    <button id="checkDoctorTask2">Сөмкені тексеру</button>
+    <button id="resetDoctorTask2">Қайта жинау</button>
+
+    <p id="doctorTask2Result"></p>
+</section><section id="doctorTask3" class="task-section">
+    <h2>Дәрігер: 3-тапсырма</h2>
+    <h3>🚨 Шұғыл жағдай миссиясы</h3>
+
+    <p>
+        Мектеп дәлізінде оқушы кенеттен құлап қалды.
+        Үш кезеңде қауіпсіз шешім қабылдаңыз.
+    </p>
+
+    <div class="emergency-stage">
+        <h4>1-кезең: Алғашқы әрекет</h4>
+
+        <label>
+            <input type="radio" name="doctorQ1" value="wrong">
+            Оқушыны бірден орнынан тұрғызу
+        </label>
+
+        <label>
+            <input type="radio" name="doctorQ1" value="correct">
+            Қауіпсіздікті тексеріп, жауапты ересек пен жедел көмекке хабарлау
+        </label>
+
+        <label>
+            <input type="radio" name="doctorQ1" value="wrong">
+            Оқиға орнынан кетіп қалу
+        </label>
+    </div>
+
+    <div class="emergency-stage">
+        <h4>2-кезең: Қоңырау кезінде</h4>
+
+        <label>
+            <input type="radio" name="doctorQ2" value="correct">
+            Нақты мекенжайды және болған жағдайды анық айту
+        </label>
+
+        <label>
+            <input type="radio" name="doctorQ2" value="wrong">
+            Тек өз атыңды айтып, телефонды қою
+        </label>
+
+        <label>
+            <input type="radio" name="doctorQ2" value="wrong">
+            Ақпаратты әзілге айналдыру
+        </label>
+    </div>
+
+    <div class="emergency-stage">
+        <h4>3-кезең: Көмек келгенше</h4>
+
+        <label>
+            <input type="radio" name="doctorQ3" value="wrong">
+            Өз бетінше дәрі беру
+        </label>
+
+        <label>
+            <input type="radio" name="doctorQ3" value="wrong">
+            Оқушыны жалғыз қалдыру
+        </label>
+
+        <label>
+            <input type="radio" name="doctorQ3" value="correct">
+            Жанында қалып, диспетчердің нұсқауын орындау
+        </label>
+    </div>
+
+    <button id="checkDoctorTask3">Миссияны аяқтау</button>
+    <button id="resetDoctorTask3">Қайта бастау</button>
+
+    <p id="doctorTask3Result"></p>
+</section><section id="doctorFinalResult" class="result-section">
+    <h2>🩺 Дәрігер: қорытынды нәтиже</h2>
+
+    <p>
+        Барлық үш тапсырманы орындағаннан кейін
+        нәтижеңізді көріңіз.
+    </p>
+
+    <button id="showDoctorResult">
+        Нәтижені көрсету
+    </button>
+
+    <div id="doctorResultCard" class="result-card" style="display: none;">
+        <h3 id="doctorResultTitle">Сіздің нәтижеңіз</h3>
+
+        <div class="score-circle">
+            <span id="doctorTotalScore">0</span>/100
+        </div>
+
+        <p id="doctorResultText"></p>
+
+        <h3>Қабілеттер картасы</h3>
+
+        <div class="ability">
+            <span>Қауіпсіз шешім қабылдау</span>
+            <div class="progress">
+                <div style="width: 95%;"></div>
+            </div>
+        </div>
+
+        <div class="ability">
+            <span>Зейінділік</span>
+            <div class="progress">
+                <div style="width: 90%;"></div>
+            </div>
+        </div>
+
+        <div class="ability">
+            <span>Жауапкершілік</span>
+            <div class="progress">
+                <div style="width: 95%;"></div>
+            </div>
+        </div>
+    </div>
+</section><section id="dentistTask1" class="task-section">
+    <h2>Стоматолог: 1-тапсырма</h2>
+    <h3>🕵️‍♀️ Тіс детективі</h3>
+
+    <p>
+        Айдостың бір күндік әдеттерін зерттеңіз.
+        Тіске зиян келтіретін <strong>5 қатені</strong> табыңыз.
+    </p>
+
+    <div class="dentist-habits">
+        <label>
+            <input type="checkbox" class="dentist-mistake" value="wrong">
+            Таңертең тісін екі минут тазалады
+        </label>
+
+        <label>
+            <input type="checkbox" class="dentist-mistake" value="correct">
+            Тіс щеткасын досымен бірге қолданды
+        </label>
+
+        <label>
+            <input type="checkbox" class="dentist-mistake" value="correct">
+            Күні бойы тәтті сусынды жиі ішті
+        </label>
+
+        <label>
+            <input type="checkbox" class="dentist-mistake" value="correct">
+            Жаңғақты тісімен шағуға тырысты
+        </label>
+
+        <label>
+            <input type="checkbox" class="dentist-mistake" value="wrong">
+            Тамақтан кейін аузын сумен шайды
+        </label>
+
+        <label>
+            <input type="checkbox" class="dentist-mistake" value="correct">
+            Ұйықтар алдында тісін тазаламады
+        </label>
+
+        <label>
+            <input type="checkbox" class="dentist-mistake" value="correct">
+            Тісі ауырса да, ересек адамға айтпады
+        </label>
+    </div>
+
+    <button id="checkDentistTask1">
+        Қателерді тексеру
+    </button>
+
+    <button id="resetDentistTask1">
+        Қайта іздеу
+    </button>
+
+    <p id="dentistTask1Result"></p>
+</section><section id="dentistTask2" class="task-section">
+    <h2>Стоматолог: 2-тапсырма</h2>
+    <h3>🧰 Құралды таны</h3>
+
+    <p>
+        Әр құралдың дұрыс қызметін таңдаңыз.
+    </p>
+
+    <div class="dentist-tools-game">
+        <label>
+            🪞 Стоматологиялық айна
+            <select class="dentist-tool-answer" data-correct="inspect">
+                <option value="">Қызметін таңдаңыз</option>
+                <option value="clean">Тісті күнделікті тазалау</option>
+                <option value="inspect">Ауыз қуысын көруге көмектесу</option>
+                <option value="protect">Дәрігерді қорғау</option>
+            </select>
+        </label>
+
+        <label>
+            🧵 Тіс жібі
+            <select class="dentist-tool-answer" data-correct="between">
+                <option value="">Қызметін таңдаңыз</option>
+                <option value="between">Тіс арасын тазалау</option>
+                <option value="inspect">Тісті қарау</option>
+                <option value="protect">Қолды қорғау</option>
+            </select>
+        </label>
+
+        <label>
+            🪥 Тіс щеткасы
+            <select class="dentist-tool-answer" data-correct="clean">
+                <option value="">Қызметін таңдаңыз</option>
+                <option value="inspect">Ауыз қуысын қарау</option>
+                <option value="clean">Тіс бетіндегі қақты тазалау</option>
+                <option value="between">Тіс арасын өлшеу</option>
+            </select>
+        </label>
+
+        <label>
+            🧤 Бір реттік қолғап
+            <select class="dentist-tool-answer" data-correct="protect">
+                <option value="">Қызметін таңдаңыз</option>
+                <option value="clean">Тісті тазалау</option>
+                <option value="protect">Гигиеналық қауіпсіздікті сақтау</option>
+                <option value="inspect">Тісті үлкейтіп көрсету</option>
+            </select>
+        </label>
+    </div>
+
+    <button id="checkDentistTask2">
+        Сәйкестікті тексеру
+    </button>
+
+    <button id="resetDentistTask2">
+        Қайта бастау
+    </button>
+
+    <p id="dentistTask2Result"></p>
+</section><section id="dentistTask3" class="task-section">
+    <h2>Стоматолог: 3-тапсырма</h2>
+    <h3>😁 Күлімсіреуді құтқар</h3>
+
+    <p>
+        Виртуалды пациенттің үш сұрағына
+        қауіпсіз әрі жауапты кеңес беріңіз.
+    </p>
+
+    <div class="patient-dialog">
+        <h4>👦 Пациент: «Тісім ауырып жүр. Не істеймін?»</h4>
+
+        <label>
+            <input type="radio" name="dentistQ1" value="wrong">
+            Өз бетіңше кез келген дәріні қабылда
+        </label>
+
+        <label>
+            <input type="radio" name="dentistQ1" value="correct">
+            Ересек адамға айтып, стоматологқа қарал
+        </label>
+
+        <label>
+            <input type="radio" name="dentistQ1" value="wrong">
+            Ешкімге айтпай күте бер
+        </label>
+    </div>
+
+    <div class="patient-dialog">
+        <h4>👦 Пациент: «Тісті қанша уақыт тазалау керек?»</h4>
+
+        <label>
+            <input type="radio" name="dentistQ2" value="correct">
+            Күніне екі рет, шамамен екі минут
+        </label>
+
+        <label>
+            <input type="radio" name="dentistQ2" value="wrong">
+            Аптасына бір рет
+        </label>
+
+        <label>
+            <input type="radio" name="dentistQ2" value="wrong">
+            Тек тіс ауырғанда
+        </label>
+    </div>
+
+    <div class="patient-dialog">
+        <h4>👦 Пациент: «Тіс щеткамды досыма бере аламын ба?»</h4>
+
+        <label>
+            <input type="radio" name="dentistQ3" value="wrong">
+            Иә, жуып берсең болды
+        </label>
+
+        <label>
+            <input type="radio" name="dentistQ3" value="correct">
+            Жоқ, әр адамның жеке тіс щеткасы болуы керек
+        </label>
+
+        <label>
+            <input type="radio" name="dentistQ3" value="wrong">
+            Тек бір күнге беруге болады
+        </label>
+    </div>
+
+    <button id="checkDentistTask3">
+        Пациентке кеңес беру
+    </button>
+
+    <button id="resetDentistTask3">
+        Қайта бастау
+    </button>
+
+    <p id="dentistTask3Result"></p>
+</section><section id="dentistFinalResult" class="result-section">
+    <h2>🦷 Стоматолог: қорытынды нәтиже</h2>
+
+    <p>
+        Үш тапсырманы аяқтағаннан кейін
+        қорытынды нәтижеңізді көріңіз.
+    </p>
+
+    <button id="showDentistResult">
+        Нәтижені көрсету
+    </button>
+
+    <div id="dentistResultCard"
+         class="result-card"
+         style="display: none;">
+
+        <h3 id="dentistResultTitle">
+            Сіздің нәтижеңіз
+        </h3>
+
+        <div class="score-circle">
+            <span id="dentistTotalScore">0</span>/100
+        </div>
+
+        <p id="dentistResultText"></p>
+
+        <h3>Қабілеттер картасы</h3>
+
+        <div class="ability">
+            <span>Зейінділік</span>
+            <div class="progress">
+                <div style="width: 95%;"></div>
+            </div>
+        </div>
+
+        <div class="ability">
+            <span>Гигиеналық сауаттылық</span>
+            <div class="progress">
+                <div style="width: 90%;"></div>
+            </div>
+        </div>
+
+        <div class="ability">
+            <span>Пациентпен қарым-қатынас</span>
+            <div class="progress">
+                <div style="width: 95%;"></div>
+            </div>
+        </div>
+    </div>
+</section><section id="chemistTask1" class="task-section">
+    <h2>Химик-технолог: 1-тапсырма</h2>
+    <h3>🔐 Зертханаға кіру рұқсатын ал</h3>
+
+    <p>
+        Өндірістік зертханаға кірер алдында қажетті
+        <strong>5 қорғаныс құралын</strong> таңдаңыз.
+    </p>
+
+    <div class="chemist-safety">
+        <label>
+            <input type="checkbox" class="chemist-equipment" value="correct">
+            🥼 Арнайы қорғаныс киімі
+        </label>
+
+        <label>
+            <input type="checkbox" class="chemist-equipment" value="correct">
+            🥽 Қорғаныс көзілдірігі
+        </label>
+
+        <label>
+            <input type="checkbox" class="chemist-equipment" value="wrong">
+            🥪 Зертханада жейтін тағам
+        </label>
+
+        <label>
+            <input type="checkbox" class="chemist-equipment" value="correct">
+            🧤 Химиялық жұмысқа арналған қолғап
+        </label>
+
+        <label>
+            <input type="checkbox" class="chemist-equipment" value="wrong">
+            🩴 Ашық аяқ киім
+        </label>
+
+        <label>
+            <input type="checkbox" class="chemist-equipment" value="correct">
+            👞 Жабық қауіпсіз аяқ киім
+        </label>
+
+        <label>
+            <input type="checkbox" class="chemist-equipment" value="correct">
+            😷 Нұсқаулықта көрсетілген тыныс алу қорғанышы
+   <section id="chemistTask2" class="task-section">
+    <h2>Химик-технолог: 2-тапсырма</h2>
+    <h3>⚙️ Өндіріс желісін іске қос</h3>
+
+    <p>
+        Өндірістегі қауіпсіз жұмыс кезеңдерін
+        дұрыс ретпен орналастырыңыз.
+    </p>
+
+    <div id="chemistStageItems">
+        <button class="chemist-stage" data-order="4">
+            Дайын өнімнің сапасын зертханада тексеру
+        </button>
+
+        <button class="chemist-stage" data-order="1">
+            Шикізатты қабылдап, құжаттарын тексеру
+        </button>
+
+        <button class="chemist-stage" data-order="5">
+            Талапқа сай өнімді қаптап, таңбалау
+        </button>
+
+        <button class="chemist-stage" data-order="2">
+            Шикізаттан қауіпсіз түрде сынама алу
+        </button>
+
+        <button class="chemist-stage" data-order="3">
+            Бекітілген технологиялық нұсқаулық бойынша өңдеу
+        </button>
+    </div>
+
+    <div class="selected-box">
+        <p><strong>Сіз таңдаған өндіріс реті:</strong></p>
+        <ol id="chemistStageList"></ol>
+    </div>
+
+    <button id="checkChemistTask2">Желіні іске қосу</button>
+    <button id="resetChemistTask2">Қайта құру</button>
+
+    <p id="chemistTask2Result"></p>
+</section>
+            </<script src="script.js"></script>label>
+    </div>
+
+    <button id="checkChemistTask1">
+        Рұқсатты тексеру
+    </button>
+
+    <button id="resetChemistTask1">
+        Қайта таңдау
+    </button>
+
+    <p id="chemistTask1Result"></p>
+</section><section id="chemistTask3" class="task-section">
+    <h2>Химик-технолог: 3-тапсырма</h2>
+    <h3>🔬 Зертханалық құпияны шеш</h3>
+
+    <p>
+        Өнім сапасына қойылатын талаптар:
+        <strong>тазалығы кемінде 95%</strong>,
+        <strong>ылғалдылығы 2%-дан аспауы</strong>
+        және құжаттары толық болуы керек.
+    </p>
+
+    <p>
+        Зертхана нәтижелерін салыстырып,
+        талапқа сай партияны таңдаңыз.
+    </p>
+
+    <div class="chemist-batches">
+        <label>
+            <input type="radio" name="chemistBatch" value="wrong">
+            🧪 А партиясы — тазалығы 94%, ылғалдылығы 1,5%,
+            құжаттары толық
+        </label>
+
+        <label>
+            <input type="radio" name="chemistBatch" value="correct">
+            🧪 B партиясы — тазалығы 97%, ылғалдылығы 1,8%,
+            құжаттары толық
+        </label>
+
+        <label>
+            <input type="radio" name="chemistBatch" value="wrong">
+            🧪 C партиясы — тазалығы 96%, ылғалдылығы 2,7%,
+            құжаттары толық емес
+        </label>
+    </div>
+
+    <button id="checkChemistTask3">
+        Партияны тексеру
+    </button>
+
+    <button id="resetChemistTask3">
+        Қайта таңдау
+    </button>
+
+    <p id="chemistTask3Result"></p>
+</section><section id="chemistFinalResult" class="result-section">
+    <h2>🧪 Химик-технолог: қорытынды нәтиже</h2>
+
+    <p>
+        Барлық үш тапсырмадан кейін
+        қорытынды нәтижеңізді көріңіз.
+    </p>
+
+    <button id="showChemistResult">
+        Нәтижені көрсету
+    </button>
+
+    <div id="chemistResultCard"
+         class="result-card"
+         style="display: none;">
+
+        <h3 id="chemistResultTitle">
+            Сіздің нәтижеңіз
+        </h3>
+
+        <div class="score-circle">
+            <span id="chemistTotalScore">0</span>/100
+        </div>
+
+        <p id="chemistResultText"></p>
+
+        <h3>Қабілеттер картасы</h3>
+
+        <div class="ability">
+            <span>Қауіпсіздік ережелерін сақтау</span>
+            <div class="progress">
+                <div style="width: 95%;"></div>
+            </div>
+        </div>
+
+        <div class="ability">
+            <span>Технологиялық ойлау</span>
+            <div class="progress">
+                <div style="width: 90%;"></div>
+            </div>
+        </div>
+
+        <div class="ability">
+            <span>Зертханалық талдау</span>
+            <div class="progress">
+                <div style="width: 95%;"></div>
             </div>
         </div>
     </div>

@@ -787,4 +787,240 @@ footer {
 #productPresentationBar,
 #financeBar {
     background: linear-gradient(90deg, #16844a, #58cc88);
+}.journalist-section {
+    background-color: #fff3f3;
+    text-align: center;
+}
+
+.journalist-section h3 {
+    margin-bottom: 15px;
+    color: #b4233c;
+}
+
+.journalist-options {
+    max-width: 850px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+.journalist-options label {
+    display: block;
+    margin-bottom: 12px;
+    padding: 16px;
+    border: 2px solid #efadb9;
+    border-radius: 12px;
+    background-color: white;
+    cursor: pointer;
+}
+
+.journalist-options label:hover {
+    border-color: #b4233c;
+    background-color: #ffe3e8;
+}
+
+.journalist-options input {
+    margin-right: 12px;
+    transform: scale(1.3);
+}
+
+#checkFactAnswer,
+#resetFactTask {
+    margin: 10px 5px;
+}
+
+#checkFactAnswer {
+    background-color: #b4233c;
+}
+
+#resetFactTask {
+    background-color: #64748b;
+}
+
+#factTaskResult {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}.news-facts {
+    max-width: 850px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+.news-facts label {
+    display: block;
+    margin-bottom: 12px;
+    padding: 16px;
+    border: 2px solid #efadb9;
+    border-radius: 12px;
+    background-color: white;
+    cursor: pointer;
+}
+
+.news-facts label:hover {
+    border-color: #b4233c;
+    background-color: #ffe3e8;
+}
+
+.news-facts input {
+    margin-right: 12px;
+    transform: scale(1.3);
+}
+
+#checkNewsFacts,
+#resetNewsFacts {
+    margin: 10px 5px;
+}
+
+#checkNewsFacts {
+    background-color: #b4233c;
+}
+
+#resetNewsFacts {
+    background-color: #64748b;
+}
+
+#newsFactsResult {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}.journalist-builder-section {
+    background-color: #fff3f3;
+    text-align: center;
+}
+
+.journalist-builder-section h3 {
+    margin-bottom: 15px;
+    color: #b4233c;
+}
+
+.journalist-builder {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 1050px;
+    margin: 30px auto;
+}
+
+.journalist-form,
+.news-preview {
+    padding: 25px;
+    border-radius: 18px;
+    background-color: white;
+    box-shadow: 0 8px 25px rgba(180, 35, 60, 0.15);
+}
+
+.journalist-form {
+    text-align: left;
+}
+
+.journalist-form label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+.journalist-form input,
+.journalist-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #efadb9;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.journalist-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#createNews,
+#resetNews {
+    margin: 20px 5px 0 0;
+}
+
+#createNews {
+    background-color: #b4233c;
+}
+
+#resetNews {
+    background-color: #64748b;
+}
+
+.news-preview {
+    min-height: 380px;
+    text-align: left;
+}
+
+.news-preview h3 {
+    margin-bottom: 20px;
+    font-size: 27px;
+    color: #b4233c;
+}
+
+.news-preview p {
+    margin: 15px 0;
+    line-height: 1.8;
+}
+
+#createNewsResult {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+@media (max-width: 800px) {
+    .journalist-builder {
+        grid-template-columns: 1fr;
+    }
+}.journalist-result-section {
+    background: linear-gradient(135deg, #8f1d35, #df5b73);
+    color: white;
+    text-align: center;
+}
+
+.journalist-result-section h2 {
+    color: white;
+}
+
+.journalist-result-card {
+    display: none;
+    max-width: 650px;
+    margin: 30px auto 0;
+    padding: 30px;
+    border-radius: 20px;
+    background-color: white;
+    color: #4b1f28;
+}
+
+.journalist-score-circle {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    width: 150px;
+    height: 150px;
+    margin: 25px auto;
+    padding-top: 48px;
+    border: 10px solid #df5b73;
+    border-radius: 50%;
+}
+
+#journalistTotalScore {
+    font-size: 48px;
+    font-weight: bold;
+    color: #b4233c;
+}
+
+.journalist-score-circle small {
+    font-size: 18px;
+}
+
+.journalist-result-card h4 {
+    margin: 30px 0 20px;
+    font-size: 22px;
+}
+
+#factCheckBar,
+#newsSelectionBar,
+#newsWritingBar {
+    background: linear-gradient(90deg, #b4233c, #ef7f94);
 }
